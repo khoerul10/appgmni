@@ -1,0 +1,77 @@
+{
+    "editor.tabSize": 2,
+    "workbench.startupEditor": "newUntitledFile",
+    "liveServer.settings.port": 8080,
+    "liveServer.settings.host": "localhost",
+    "workbench.editorAssociations": {
+        "*.ipynb": "jupyter.notebook.ipynb"
+    },
+    "explorer.confirmDelete": false,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "liveServer.settings.donotShowInfoMsg": true,
+    "terminal.integrated.fontFamily": "Menlo, Monaco, 'Courier New', monospace",
+    "editor.codeLensFontFamily": "Menlo, Monaco, 'Courier New', monospace",
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[dart]": {
+        "editor.formatOnSave": true,
+        "editor.formatOnType": true,
+        "editor.rulers": [
+            80
+        ],
+        "editor.selectionHighlight": false,
+        "editor.suggest.snippetsPreventQuickSuggestions": false,
+        "editor.suggestSelection": "first",
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off"
+    },
+    "security.workspace.trust.untrustedFiles": "open",
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+    ],
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "explorer.confirmDragAndDrop": false,
+    "thunder-client.codeSnippetLanguage": "curl",
+    "settingsSync.ignoredSettings": [
+        "workbench.panel.defaultLocation"
+    ],
+    "editor.formatOnSave": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "jest.autoRun": {
+        "onStartup": [],
+        "watch": false,
+    },
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "terminal.integrated.defaultProfile.osx": "/bin/zsh (migrated)",
+    "terminal.integrated.profiles.osx": {
+        "/bin/zsh (migrated)": {
+            "path": "/bin/zsh",
+            "args": [
+                "-l"
+            ]
+        }
+    },
+    "react-native-tools.showUserTips": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "bracketPairColorizer.depreciation-notice": false,
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#2F2C35",
+        "titleBar.activeBackground": "#423E4B",
+        "titleBar.activeForeground": "#FAFAFB"
+    }
+}

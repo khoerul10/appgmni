@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "2111444823",
+    "project_id": "sca-app-6d8b1",
+    "storage_bucket": "sca-app-6d8b1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2111444823:android:c52af5b45f55c8c6a19012",
+        "android_client_info": {
+          "package_name": "com.sca"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "2111444823-jk9kelm6i73q58693eoqecgt3j4o6sg3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZgdaDqckrsCqUTcstNmMPi72cEtOfeEE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "2111444823-jk9kelm6i73q58693eoqecgt3j4o6sg3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

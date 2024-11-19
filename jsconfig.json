@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "components/*": [
+        "./src/components/*"
+      ],
+      "config/*": [
+        "./src/config/*"
+      ],
+      "constant/*": [
+        "src/constant/*"
+      ],
+      "screens/*": [
+        "./src/screens/*"
+      ],
+      "helpers/*": [
+        "./src/helpers/*"
+      ],
+      "redux-app/*": [
+        "./src/redux/*"
+      ],
+      "hooks-app/*": [
+        "./src/hooks/*"
+      ],
+      "utils/*": [
+        "./src/utils/*"
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">KOST Mobile</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">r9qD6Wcl_o2FOPpTQQz1qtpLJEenKHWwmtRiW</string>
+</resources>
