@@ -21,13 +21,17 @@ const Styles = StyleSheet.create({
   wrapper: {
     flexDirection: 'row',
     width: '100%',
-    marginTop: 20,
-    height: 90,
+    marginTop: 60,
+    height: 60,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   wrapperIcon: {
-    width: '20%',
+    width: '100%',
     justifyContent: 'center',
   },
   btnBack: {
@@ -37,6 +41,10 @@ const Styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: 15,
+  },
+  titleText: {
+    flexShrink: 1, // Memastikan teks tidak meluap jika terlalu panjang
   },
 });
 

@@ -17,16 +17,7 @@ const Router = () => {
 
   useEffect(() => {
     if (user?.token) {
-      if (user?.user?.role === 'admin') {
-        NavigationHelper.replace(screenName.Menu);
-      } else {
-        NavigationHelper.replace(screenName.MAIN);
-      }
-      // if (!user?.verified) {
-      //   NavigationHelper.replace(screenName.RESET_PASSWORD);
-      // } else {
-      // NavigationHelper.replace(screenName.MAIN);
-      // }
+      NavigationHelper.replace(screenName.MAIN);
     } else {
       NavigationHelper.replace(screenName.LOGIN);
     }

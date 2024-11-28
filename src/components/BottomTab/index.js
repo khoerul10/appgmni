@@ -13,7 +13,7 @@ const BottomTab = createBottomTabNavigator();
 const bottomTabScreenOptions = { unmountOnBlur: true };
 
 const bottomTabScreens = [
-  { name: 'Search', component: Search, icon: 'comment' },
+  { name: 'Search', component: Search, icon: 'search' },
   { name: 'Home', component: Home, icon: 'home' },
   { name: 'Settings', component: Settings, icon: 'cog' },
 ];
@@ -69,7 +69,7 @@ const BottomTabNav = () => {
   return (
     <BottomTab.Navigator
       lazy={ true }
-      initialRouteName='Home'
+      initialRouteName='Search'
       tabBarOptions={ {
         keyboardHidesTabBar: false,
         showLabel: false,

@@ -1,25 +1,27 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Button } from 'react-native';
 import { Header } from 'components/index';
 import Styles from './style';
 import useHome from 'hooks-app/home/useHome';
-
-// const Loading = React.lazy(() => import('../../../components/Loading'));
+import screenName from 'config/screenName';
+import { NavigationHelper } from 'helpers/index';
 
 const Home = () => {
-  const { user, stateLoading } = useHome();
+  const { user } = useHome();
+
+  // Fungsi untuk navigasi ke halaman SPK
+  const navigateToSPK = () => {
+    NavigationHelper.navigate(screenName.Spk); // Pindah ke halaman SPK menggunakan NavigationHelper
+  };
 
   return (
     <View style={ Styles.container }>
       <View style={ Styles.mainContainer }>
         <Header.Home titleOne={ user.user.email } titleTwo={ user.user.username } />
       </View>
-      { /* <Suspense fallback={<Text>Loading</Text>}>
-        <Loading
-          visible={stateLoading.loadingInsertWork ?? false}
-          onRequestClose={() => !stateLoading.loadingInsertWork}
-        />
-      </Suspense> */ }
+
+      { /* Tombol Gunakan SPK */ }
+      <Button title='Gunakan SPK' onPress={ navigateToSPK } />
     </View>
   );
 };

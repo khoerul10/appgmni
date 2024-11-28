@@ -62,46 +62,27 @@ const Home = ({ titleOne, titleTwo }) => {
   );
 };
 
-const Basic = ({
-  title,
-  size,
-  child,
-  isCamera,
-  onPressCamera,
-  isEPayment = false,
-  statusEPayment,
-}) => {
+const Basic = ({ title, size, child }) => {
   return (
-    <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 20 } }>
+    <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 15 } }>
       <View style={ Styles.wrapper }>
-        { isEPayment ? (
-          <TouchableOpacity
-            style={ Styles.btnBack }
-            activeOpacity={ 0.8 }
-            onPress={ () => statusEPayment === 200 && NavigationHelper.goBack() }>
-            <Icon name='chevron-left' size={ 20 } color={ Colors.white } />
-          </TouchableOpacity>
-        ) : (
+        <View style={ Styles.titleContainer }>
           <TouchableOpacity
             style={ Styles.btnBack }
             activeOpacity={ 0.8 }
             onPress={ () => NavigationHelper.goBack() }>
             <Icon name='chevron-left' size={ 20 } color={ Colors.white } />
           </TouchableOpacity>
-        ) }
+          <Text
+            weight='semibold'
+            color={ Colors.white }
+            size={ size }
+            style={ Styles.titleText }>
+            { title }
+          </Text>
+        </View>
         { child }
-        { isCamera && (
-          <TouchableOpacity
-            style={ Styles.btnBack }
-            activeOpacity={ 0.8 }
-            onPress={ onPressCamera }>
-            <Icon name='camera' size={ 20 } color={ Colors.white } />
-          </TouchableOpacity>
-        ) }
       </View>
-      <Text weight='semibold' color={ Colors.white } size={ size }>
-        { title }
-      </Text>
     </View>
   );
 };

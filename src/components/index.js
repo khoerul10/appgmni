@@ -12,6 +12,7 @@ import Header from './Header';
 import Empty from './Empty';
 import Search from './Search';
 import ModalImage from './ModalImage';
+import NotFound from './NotFound';
 
 export {
   Button,
@@ -28,4 +29,5 @@ export {
   Empty,
   Search,
   ModalImage,
+  NotFound,
 };
