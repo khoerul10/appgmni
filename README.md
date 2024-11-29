@@ -68,20 +68,20 @@ Untuk menjalankan pengujian unit:
 
 ## 📚 Dependencies
 
-  ### Produksi
-    Lihat file package.json untuk daftar lengkap dependensi produksi, termasuk:
-    - @react-navigation/*
-    - @reduxjs/toolkit
-    - react-native-geolocation-service
-    - react-native-webview
-    - Dan lainnya.
+### Produksi
+  Lihat file package.json untuk daftar lengkap dependensi produksi, termasuk:
+  - @react-navigation/*
+  - @reduxjs/toolkit
+  - react-native-geolocation-service
+  - react-native-webview
+  - Dan lainnya.
 
-  ### Pengembangan
-    Dependensi pengembangan utama:
-    - @babel/core
-    - eslint
-    - jest
-    -  husky
+### Pengembangan
+  Dependensi pengembangan utama:
+  - @babel/core
+  - eslint
+  - jest
+  -  husky
 
 ---
 
@@ -102,18 +102,17 @@ Dokumen ini dirancang untuk mendukung pengembangan aplikasi pencarian kost berba
 ---
 
 ##  📂 Struktur Direktori
-```bash
-kostmobile/
-├── android/          # Konfigurasi build Android
-├── src/              # Kode utama aplikasi
-│   ├── assets/       # File statis seperti gambar, ikon, atau font
-│   ├── components/   # Komponen UI
-│   ├── config/       # Konfigurasi global aplikasi
-│   ├── constant/       # Konstanta seperti string tetap atau variabel konfigurasi
-│   ├── helpers/        # Fungsi utilitas untuk mendukung logika aplikasi
-│   ├── hooks/          # Custom hooks untuk logika spesifik
-│   ├── redux/        # State management (reducers, actions, store)
-│   ├── screens/      # Halaman utama aplikasi
-│   └── utils/        # Helper functions & utilitas
-├── __tests__/        # Unit tests
-└── README.md         # Dokumentasi proyek
+    kostmobile/
+    ├── android/          # Konfigurasi build Android
+    ├── src/              # Kode utama aplikasi
+    │   ├── assets/       # File statis seperti gambar, ikon, atau font
+    │   ├── components/   # Komponen UI
+    │   ├── config/       # Konfigurasi global aplikasi
+    │   ├── constant/     # Konstanta seperti string tetap atau variabel konfigurasi
+    │   ├── helpers/      # Fungsi utilitas untuk mendukung logika aplikasi
+    │   ├── hooks/        # Custom hooks untuk logika spesifik
+    │   ├── redux/        # State management (reducers, actions, store)
+    │   ├── screens/      # Halaman utama aplikasi
+    │   └── utils/        # Helper functions & utilitas
+    ├── __tests__/        # Unit tests
+    └── README.md         # Dokumentasi proyek
