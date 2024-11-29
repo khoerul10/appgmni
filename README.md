@@ -48,10 +48,6 @@ Pastikan Anda memiliki **Node.js**, **npm**, dan **React Native CLI** yang sudah
    ```bash
    npx react-native run-android
 
-   atau
-   ```bash
-   npmandroid
-
 ---
 
 ## 📜 Skrip yang Tersedia
@@ -63,25 +59,6 @@ Untuk menjalankan pengujian unit:
 - npm run test: Menjalankan pengujian menggunakan Jest.
 - npm run lint: Memeriksa dan memperbaiki kode menggunakan ESLint.
 - npm run updatepatch: Mengupdate patch pada paket dengan patch-package.
-
----
-
-##  📂 Struktur Direktori
-```bash
-kostmobile/
-├── android/          # Konfigurasi build Android
-├── src/              # Kode utama aplikasi
-│   ├── assets/       # File statis seperti gambar, ikon, atau font
-│   ├── components/   # Komponen UI
-│   ├── config/       # Konfigurasi global aplikasi
-│   ├── constant/       # Konstanta seperti string tetap atau variabel konfigurasi
-│   ├── helpers/        # Fungsi utilitas untuk mendukung logika aplikasi
-│   ├── hooks/          # Custom hooks untuk logika spesifik
-│   ├── redux/        # State management (reducers, actions, store)
-│   ├── screens/      # Halaman utama aplikasi
-│   └── utils/        # Helper functions & utilitas
-├── __tests__/        # Unit tests
-└── README.md         # Dokumentasi proyek
 
 ---
 
@@ -117,3 +94,22 @@ Untuk pertanyaan, saran, atau informasi lainnya terkait proyek ini, silakan hubu
 - **GitHub**: khoerul10
 
 Dokumen ini dirancang untuk mendukung pengembangan aplikasi pencarian kost berbasis SPK sebagai bagian dari proyek skripsi. Informasi yang disediakan bertujuan agar jelas, informatif, dan mudah dipahami oleh pembaca, baik untuk kebutuhan pengujian maupun pengembangan lebih lanjut. Silakan mengganti placeholder seperti URL GitHub dan informasi kontak sesuai kebutuhan proyek skripsi Anda.
+
+---
+
+##  📂 Struktur Direktori
+```bash
+kostmobile/
+├── android/          # Konfigurasi build Android
+├── src/              # Kode utama aplikasi
+│   ├── assets/       # File statis seperti gambar, ikon, atau font
+│   ├── components/   # Komponen UI
+│   ├── config/       # Konfigurasi global aplikasi
+│   ├── constant/       # Konstanta seperti string tetap atau variabel konfigurasi
+│   ├── helpers/        # Fungsi utilitas untuk mendukung logika aplikasi
+│   ├── hooks/          # Custom hooks untuk logika spesifik
+│   ├── redux/        # State management (reducers, actions, store)
+│   ├── screens/      # Halaman utama aplikasi
+│   └── utils/        # Helper functions & utilitas
+├── __tests__/        # Unit tests
+└── README.md         # Dokumentasi proyek
