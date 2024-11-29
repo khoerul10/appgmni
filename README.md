@@ -90,17 +90,6 @@ Proyek ini berlisensi di bawah MIT License.
 
 ---
 
-## Kontak
-
-Untuk pertanyaan, saran, atau informasi lainnya terkait proyek ini, silakan hubungi:
-
-- **Email**: khoerulsarifudin01@gmail.com
-- **GitHub**: khoerul10
-
-Dokumen ini dirancang untuk mendukung pengembangan aplikasi pencarian kost berbasis SPK sebagai bagian dari proyek skripsi. Informasi yang disediakan bertujuan agar jelas, informatif, dan mudah dipahami oleh pembaca, baik untuk kebutuhan pengujian maupun pengembangan lebih lanjut. Silakan mengganti placeholder seperti URL GitHub dan informasi kontak sesuai kebutuhan proyek skripsi Anda.
-
----
-
 ##  📂 Struktur Direktori
     kostmobile/
     ├── android/          # Konfigurasi build Android
@@ -116,3 +105,14 @@ Dokumen ini dirancang untuk mendukung pengembangan aplikasi pencarian kost berba
     │   └── utils/        # Helper functions & utilitas
     ├── __tests__/        # Unit tests
     └── README.md         # Dokumentasi proyek
+
+---
+
+## Kontak
+
+Untuk pertanyaan, saran, atau informasi lainnya terkait proyek ini, silakan hubungi:
+
+- **Email**: khoerulsarifudin01@gmail.com
+- **GitHub**: khoerul10
+
+Dokumen ini dirancang untuk mendukung pengembangan aplikasi pencarian kost berbasis SPK sebagai bagian dari proyek skripsi. Informasi yang disediakan bertujuan agar jelas, informatif, dan mudah dipahami oleh pembaca, baik untuk kebutuhan pengujian maupun pengembangan lebih lanjut. Silakan mengganti placeholder seperti URL GitHub dan informasi kontak sesuai kebutuhan proyek skripsi Anda.
