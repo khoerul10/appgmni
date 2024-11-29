@@ -1,4 +1,5 @@
 import Header from 'components/Header';
+import useKostDetail from 'hooks-app/kost/useKostDetail';
 import React from 'react';
 import {
   StyleSheet,
@@ -12,47 +13,63 @@ import {
 const DetailKost = ({ route }) => {
   const id = route.params;
 
-  console.log('data', id);
+  const { loadingGetKost, data, error } = useKostDetail(id);
+
+  const fasilitasArray = (() => {
+    try {
+      return JSON.parse(data.fasilitasDetail?.fasilitas || '[]');
+    } catch (error) {
+      console.error('Error parsing fasilitas:', error.message);
+      return [];
+    }
+  })();
+
   return (
     <>
       <Header.Basic title='Detail Kost' size={ 24 } />
       <ScrollView style={ styles.container }>
         { /* Gambar Kost */ }
-        <Image
-          source={ { uri: 'https://via.placeholder.com/400x200' } }
-          style={ styles.image }
-        />
+        <Image source={ { uri: data.thumb_image } } style={ styles.image } />
 
         { /* Nama dan Harga */ }
         <View style={ styles.header }>
-          <Text style={ styles.title }>{ id }</Text>
-          <Text style={ styles.price }>Rp 2.500.000 / bulan</Text>
+          <Text style={ styles.title }>{ data.nama_kost }</Text>
+          <Text style={ styles.price }>Rp { data.harga } / bulan</Text>
         </View>
 
         { /* Deskripsi */ }
         <Text style={ styles.sectionTitle }>Deskripsi</Text>
-        <Text style={ styles.description }>
-          Kost mewah yang berlokasi strategis di pusat kota Jakarta. Dekat
-          dengan transportasi umum, mall, dan fasilitas publik lainnya.
+        <Text style={ styles.description }>{ data.deskripsi }</Text>
+
+        { /* Luast Kamar */ }
+        <Text style={ styles.sectionTitle }>Luas Kamar</Text>
+        <Text style={ styles.location }>
+          ✓ { data.luaskamarDetail.panjang }m x { data.luaskamarDetail.lebar }m ={ ' ' }
+          { data.luaskamarDetail.luas }m²
         </Text>
 
         { /* Fasilitas */ }
         <Text style={ styles.sectionTitle }>Fasilitas</Text>
         <View style={ styles.facilities }>
-          <Text>✓ AC</Text>
-          <Text>✓ Wi-Fi</Text>
-          <Text>✓ Kamar Mandi Dalam</Text>
-          <Text>✓ Dapur Bersama</Text>
+          { fasilitasArray.length > 0 &&
+            fasilitasArray.map((item, i) => <Text key={ i }>✓ { item }</Text>) }
         </View>
-
         { /* Lokasi */ }
         <Text style={ styles.sectionTitle }>Lokasi</Text>
-        <Text style={ styles.location }>Jl. Sudirman No.12, Jakarta</Text>
+        <Text style={ styles.location }>{ data.alamat }</Text>
+
+        { /* Jarak */ }
+        <Text style={ styles.sectionTitle }>Jarak</Text>
+        <Text style={ styles.location }>{ data.jarakDetail.jarak }</Text>
+
+        { /* Keamanan */ }
+        <Text style={ styles.sectionTitle }>Keamanan</Text>
+        <Text style={ styles.location }>✓ { data.keamananDetail.keamanan }</Text>
 
         { /* Tombol */ }
         <View style={ styles.buttonContainer }>
           <TouchableOpacity style={ styles.button }>
-            <Text style={ styles.buttonText }>Hubungi Pemilik</Text>
+            <Text style={ styles.buttonText }>Tandai</Text>
           </TouchableOpacity>
           { /* <TouchableOpacity style={[styles.button, styles.secondaryButton]}>
           <Text style={styles.buttonText}>Booking Sekarang</Text>

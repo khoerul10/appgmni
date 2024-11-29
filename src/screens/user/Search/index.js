@@ -61,10 +61,7 @@ const Search = () => {
             <View style={ styles.card }>
               <TouchableOpacity
                 onPress={ () =>
-                  NavigationHelper.navigate(
-                    screenName.DetailKost,
-                    item.nama_kost,
-                  )
+                  NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
                 } // Navigasi ke DetailKost
               >
                 <Image

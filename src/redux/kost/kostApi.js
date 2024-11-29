@@ -11,7 +11,22 @@ export const getListKost = createAsyncThunk(
         params,
         timeout: 3000,
       });
-      console.log('result', result.data);
+      return result.data; // Pastikan hanya data yang dikembalikan
+    } catch (e) {
+      // Menangani error dengan rejectWithValue
+      return rejectWithValue(e.response?.data || e.message);
+    }
+  },
+);
+
+export const getKostById = createAsyncThunk(
+  'kost/getKostById',
+  async(id, { rejectWithValue }) => {
+    try {
+      // Kirim permintaan ke endpoint /kost dengan parameter opsional
+      const result = await axiosInterface.get(`/kost/${id}`, {
+        timeout: 3000,
+      });
       return result.data; // Pastikan hanya data yang dikembalikan
     } catch (e) {
       // Menangani error dengan rejectWithValue
