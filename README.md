@@ -47,7 +47,6 @@ Pastikan Anda memiliki **Node.js**, **npm**, dan **React Native CLI** yang sudah
 - gunakan:
    ```bash
    npx react-native run-android
-     
 - Atau
    ```bash
    npm start android
@@ -85,11 +84,6 @@ Untuk menjalankan pengujian unit:
 
 ---
 
-## 🖇️ Lisensi
-Proyek ini berlisensi di bawah MIT License.
-
----
-
 ##  📂 Struktur Direktori
     kostmobile/
     ├── android/          # Konfigurasi build Android
@@ -105,6 +99,11 @@ Proyek ini berlisensi di bawah MIT License.
     │   └── utils/        # Helper functions & utilitas
     ├── __tests__/        # Unit tests
     └── README.md         # Dokumentasi proyek
+
+---
+
+## 🖇️ Lisensi
+Proyek ini berlisensi di bawah MIT License.
 
 ---
 
