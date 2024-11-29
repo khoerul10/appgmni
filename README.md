@@ -35,7 +35,7 @@ Pastikan Anda memiliki **Node.js**, **npm**, dan **React Native CLI** yang sudah
    ```bash
    git clone https://github.com/username/kostmobile.git
 
-2. Masuk ke direktori proyek:
+2. Masuk ke direktori proyek: 
    ```bash
    cd kostmobile
 
@@ -43,10 +43,14 @@ Pastikan Anda memiliki **Node.js**, **npm**, dan **React Native CLI** yang sudah
    ```bash
    npm install
   
-4. Jalankan proyek:
-  - Android:
+4. Jalankan proyek Android:
+- gunakan:
    ```bash
    npx react-native run-android
+     
+- Atau
+   ```bash
+   npm start android
 
 ---
 
