@@ -33,11 +33,11 @@ Pastikan Anda memiliki **Node.js**, **npm**, dan **React Native CLI** yang sudah
 
 1. Clone repositori ini:
    ```bash
-   git clone https://github.com/username/kostmobile.git
+   git clone https://github.com/khoerul10/KOST-MOBILE.git
 
 2. Masuk ke direktori proyek: 
    ```bash
-   cd kostmobile
+   cd KOST-MOBILE
 
 3. Install dependensi:
    ```bash
