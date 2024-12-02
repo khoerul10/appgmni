@@ -17,7 +17,7 @@ const Home = () => {
   return (
     <View style={ Styles.container }>
       <View style={ Styles.mainContainer }>
-        <Header.Home titleOne={ user.user.email } titleTwo={ user.user.username } />
+        <Header.Home titleOne={ user?.email } titleTwo={ user?.user } />
       </View>
 
       { /* Tombol Gunakan SPK */ }

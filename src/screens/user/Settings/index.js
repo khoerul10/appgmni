@@ -7,10 +7,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import useSetting from 'hooks-app/setting/useSetting';
 
 const Settings = () => {
-  const {
-    generalMenu,
-    user,
-  } = useSetting();
+  const { generalMenu, user } = useSetting();
   // const dispatch = useDispatch();
   // const { user } = useSelector(state => state.auth);
 
@@ -32,7 +29,7 @@ const Settings = () => {
   return (
     <View style={ Styles.container }>
       <View style={ Styles.mainContainer }>
-        <Header.Home titleOne={ user.courier_name } titleTwo={ user.courier_id } />
+        <Header.Home titleOne={ user?.user } titleTwo={ user?.email } />
       </View>
       <View
         style={ { flex: 1, backgroundColor: Colors.whiteGrey, paddingLeft: 20 } }>
@@ -50,30 +47,51 @@ const Settings = () => {
           <Text mb={ 5 } size='s' weight='semibold'>
             General
           </Text>
-          {
-            generalMenu.map((d, i) =>
-              <TouchableOpacity key={ i } onPress={ () => d.onClick() } disabled={ !d.onClick } activeOpacity={ 0.8 } style={ { flexDirection: 'row', marginVertical: 10, justifyContent:'space-between' } }>
-                <View style={ { flexDirection: 'row', alignItems: 'center' } }>
-                  <View style={ { backgroundColor: Colors.fourthBlue, width: 48, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 10 } }>
-                    <FontAwesome5 name={ d.icon } size={ 20 } color={ Colors.blue } />
-                  </View>
-                  <Text ml={ 15 } size='s' weight='medium'>{ d.name }</Text>
+          { generalMenu.map((d, i) => (
+            <TouchableOpacity
+              key={ i }
+              onPress={ () => d.onClick() }
+              disabled={ !d.onClick }
+              activeOpacity={ 0.8 }
+              style={ {
+                flexDirection: 'row',
+                marginVertical: 10,
+                justifyContent: 'space-between',
+              } }>
+              <View style={ { flexDirection: 'row', alignItems: 'center' } }>
+                <View
+                  style={ {
+                    backgroundColor: Colors.fourthBlue,
+                    width: 48,
+                    height: 48,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 10,
+                  } }>
+                  <FontAwesome5 name={ d.icon } size={ 20 } color={ Colors.blue } />
                 </View>
-                { d.version &&
+                <Text ml={ 15 } size='s' weight='medium'>
+                  { d.name }
+                </Text>
+              </View>
+              { d.version && (
                 <View style={ { justifyContent: 'center' } }>
-                  <Text color={ Colors.grey } size='s' weight='semibold'>{ d.version }</Text>
-                </View> }
-                { d.onClick &&
+                  <Text color={ Colors.grey } size='s' weight='semibold'>
+                    { d.version }
+                  </Text>
+                </View>
+              ) }
+              { d.onClick && (
                 <View style={ { justifyContent: 'center' } }>
                   <FontAwesome5
                     name='chevron-right'
                     size={ 20 }
                     color={ Colors.secondGrey }
                   />
-                </View> }
-              </TouchableOpacity>
-            )
-          }
+                </View>
+              ) }
+            </TouchableOpacity>
+          )) }
         </View>
       </View>
     </View>

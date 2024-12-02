@@ -27,7 +27,10 @@ const useSetting = () => {
       id: 3,
       name: 'Logout',
       icon: 'sign-out-alt',
-      onClick: () => dispatch(logout()),
+      onClick: () => {
+        dispatch(logout()); // Trigger the logout action
+        NavigationHelper.navigate(screenName.LOGIN); // Navigate after logout
+      },
     },
   ];
 

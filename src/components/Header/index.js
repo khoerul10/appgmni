@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
+import { View, Image, TouchableOpacity, TextInput } from 'react-native';
 import { Text } from 'components/index';
 import Styles from './style';
 import { Colors } from 'utils/colors';
@@ -114,4 +114,25 @@ const Tester = ({ title, size, child, isCamera, onPressCamera }) => {
   );
 };
 
-export default { Login, Home, Basic, Tester };
+const Search = ({ value, onChangeText, onSubmitEditing, child }) => {
+  return (
+    <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 15 } }>
+      <View style={ Styles.wrapper }>
+        <View style={ Styles.inputContainer }>
+          <TextInput
+            style={ Styles.textInput }
+            placeholder='Cari Kost...'
+            value={ value }
+            placeholderTextColor='#888'
+            onChangeText={ onChangeText }
+            onSubmitEditing={ onSubmitEditing }
+          />
+          <Icon name='search' size={ 20 } color='#888' style={ Styles.icon } />
+        </View>
+        { child }
+      </View>
+    </View>
+  );
+};
+
+export default { Login, Home, Basic, Tester, Search };

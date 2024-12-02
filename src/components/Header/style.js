@@ -21,10 +21,14 @@ const Styles = StyleSheet.create({
   wrapper: {
     flexDirection: 'row',
     width: '100%',
-    marginTop: 60,
+    marginTop: 10,
     height: 60,
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+
+  wrapperSearch: {
+    padding: 10,
   },
   titleContainer: {
     flexDirection: 'row',
@@ -45,6 +49,25 @@ const Styles = StyleSheet.create({
   },
   titleText: {
     flexShrink: 1, // Memastikan teks tidak meluap jika terlalu panjang
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    marginHorizontal: 10,
+    paddingVertical: 5,
+    marginBottom: 10,
+  },
+  icon: {
+    marginRight: 10,
+  },
+  textInput: {
+    flex: 1,
+    fontSize: 16,
   },
 });
 

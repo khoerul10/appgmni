@@ -1,6 +1,7 @@
 import Header from 'components/Header';
+import { Loading } from 'components/index';
 import useKostDetail from 'hooks-app/kost/useKostDetail';
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -14,6 +15,12 @@ const DetailKost = ({ route }) => {
   const id = route.params;
 
   const { loadingGetKost, data, error } = useKostDetail(id);
+
+  useEffect(() => {
+    if (loadingGetKost) {
+      <Loading />;
+    }
+  }, [loadingGetKost]);
 
   const fasilitasArray = (() => {
     try {
@@ -29,23 +36,23 @@ const DetailKost = ({ route }) => {
       <Header.Basic title='Detail Kost' size={ 24 } />
       <ScrollView style={ styles.container }>
         { /* Gambar Kost */ }
-        <Image source={ { uri: data.thumb_image } } style={ styles.image } />
+        <Image source={ { uri: data?.thumb_image } } style={ styles.image } />
 
         { /* Nama dan Harga */ }
         <View style={ styles.header }>
-          <Text style={ styles.title }>{ data.nama_kost }</Text>
-          <Text style={ styles.price }>Rp { data.harga } / bulan</Text>
+          <Text style={ styles.title }>{ data?.nama_kost }</Text>
+          <Text style={ styles.price }>Rp { data?.harga } / bulan</Text>
         </View>
 
         { /* Deskripsi */ }
         <Text style={ styles.sectionTitle }>Deskripsi</Text>
-        <Text style={ styles.description }>{ data.deskripsi }</Text>
+        <Text style={ styles.description }>{ data?.deskripsi }</Text>
 
         { /* Luast Kamar */ }
         <Text style={ styles.sectionTitle }>Luas Kamar</Text>
         <Text style={ styles.location }>
-          ✓ { data.luaskamarDetail.panjang }m x { data.luaskamarDetail.lebar }m ={ ' ' }
-          { data.luaskamarDetail.luas }m²
+          ✓ { data?.luaskamarDetail?.panjang }m x { data?.luaskamarDetail?.lebar }m
+          = { data?.luaskamarDetail?.luas }m²
         </Text>
 
         { /* Fasilitas */ }
@@ -56,15 +63,15 @@ const DetailKost = ({ route }) => {
         </View>
         { /* Lokasi */ }
         <Text style={ styles.sectionTitle }>Lokasi</Text>
-        <Text style={ styles.location }>{ data.alamat }</Text>
+        <Text style={ styles.location }>{ data?.alamat }</Text>
 
         { /* Jarak */ }
         <Text style={ styles.sectionTitle }>Jarak</Text>
-        <Text style={ styles.location }>{ data.jarakDetail.jarak }</Text>
+        <Text style={ styles.location }>{ data?.jarakDetail?.jarak }</Text>
 
         { /* Keamanan */ }
         <Text style={ styles.sectionTitle }>Keamanan</Text>
-        <Text style={ styles.location }>✓ { data.keamananDetail.keamanan }</Text>
+        <Text style={ styles.location }>✓ { data?.keamananDetail?.keamanan }</Text>
 
         { /* Tombol */ }
         <View style={ styles.buttonContainer }>

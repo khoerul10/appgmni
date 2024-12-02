@@ -1,8 +1,18 @@
-import React from 'react';
+import screenName from 'config/screenName';
+import { NavigationHelper } from 'helpers/index';
+import React, { useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import * as Animatable from 'react-native-animatable';
 
 const SplashScreen = () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      NavigationHelper.replace(screenName.LOGIN); // Ganti 'Login' dengan nama screen login Anda
+    }, 2000);
+
+    return () => clearTimeout(timer); // Bersihkan timer saat komponen unmount
+  }, []);
+
   return (
     <View style={ styles.container }>
       { /* Animasi Logo */ }

@@ -17,7 +17,7 @@ axiosInstanceLM.interceptors.request.use(
 
     config.headers = {
       ...config.headers,
-      Authorization: 'Bearer ' + user.token,
+      Authorization: 'Bearer ' + user.accessToken,
     };
 
     if (config.data instanceof FormData) {

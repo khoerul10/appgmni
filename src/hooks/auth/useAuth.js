@@ -5,6 +5,7 @@ import { setAuth } from 'redux-app/auth/authSlice';
 import { useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { checkInternetConnection, getAllPermissions } from 'utils/Permissions';
+import { decodeToken } from 'utils/decode';
 
 const useAuth = () => {
   const dispatch = useDispatch();
@@ -29,7 +30,10 @@ const useAuth = () => {
       const { payload } = await dispatch(fetchLogin(val));
 
       if (payload?.data?.code >= 200 && payload?.data?.code < 300) {
-        dispatch(setAuth(payload.data.data));
+        const detail = decodeToken(payload.data.data.accessToken);
+
+        const result = { ...detail, ...payload.data.data };
+        dispatch(setAuth(result));
       }
     } catch (error) {
       return error;

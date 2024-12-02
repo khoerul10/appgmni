@@ -19,9 +19,7 @@ const useKost = (searchQuery = '') => {
   }, [dispatch, searchQuery]);
 
   useEffect(() => {
-    // Sinkronisasi data lokal dengan listKost dari Redux
     setData(listKost);
-    console.log('data', data);
   }, [listKost]);
 
   return {

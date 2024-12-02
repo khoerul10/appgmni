@@ -1,24 +1,79 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   FlatList,
   Text,
-  StyleSheet,
-  Image,
-  TextInput,
   TouchableOpacity,
+  Image,
+  RefreshControl,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
-import Images from 'constant/Images';
 import useKost from 'hooks-app/kost/useKost';
-import { Loading } from 'components/index';
+import Styles from './style';
+import { Colors } from 'utils/colors';
 import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
+import Header from 'components/Header';
 
 const NotFound = () => {
   return (
-    <View style={ styles.notFoundContainer }>
-      <Text style={ styles.notFoundText }>Tidak ada Kost ditemukan</Text>
+    <View style={ Styles.notFoundContainer }>
+      <Text style={ Styles.notFoundText }>Tidak ada Kost ditemukan</Text>
+    </View>
+  );
+};
+
+const FlastlistPopular = ({ data }) => {
+  return (
+    <View>
+      <View
+        style={ {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: 12,
+          marginTop: 15,
+        } }>
+        <Text style={ { fontWeight: '600' } }>Paling banyak Diminati</Text>
+      </View>
+      <FlatList
+        horizontal={ true }
+        style={ { paddingVertical: 10 } }
+        showsHorizontalScrollIndicator={ false }
+        contentContainerStyle={ { paddingHorizontal: 10 } }
+        data={ data }
+        keyExtractor={ item => item.nama_kost }
+        renderItem={ ({ item }) => (
+          <TouchableOpacity
+            style={ Styles.cardPopular }
+            onPress={ () =>
+              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+            }>
+            <Image
+              source={
+                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+              }
+              style={ Styles.image }
+            />
+            <View style={ Styles.textView }>
+              <Text style={ Styles.title }>{ item.nama_kost }</Text>
+              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.address }>{ item.alamat }</Text>
+            </View>
+          </TouchableOpacity>
+        ) }
+      />
+      <View
+        style={ {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: 12,
+          marginBottom: 10,
+        } }>
+        <Text style={ { fontWeight: '600' } }>Terbaru</Text>
+      </View>
     </View>
   );
 };
@@ -27,146 +82,86 @@ const Search = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { loadingListKost, data, error } = useKost(searchTerm);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleSearch = () => {
     setSearchTerm(searchQuery);
   };
 
+  // Fungsi untuk menangani penyegaran
+  const onRefresh = useCallback(() => {
+    setIsRefreshing(true);
+
+    // Simulasi pengambilan data (gantikan dengan API call jika diperlukan)
+    setTimeout(() => {
+      setIsRefreshing(false);
+    }, 2000);
+  }, []);
+
   return (
-    <View style={ styles.container }>
-      <Text style={ styles.titleHeader }>Cari Kost</Text>
-
-      <View style={ styles.searchContainer }>
-        <TextInput
-          style={ styles.searchInput }
-          placeholder='Cari Kost...'
-          value={ searchQuery }
-          onChangeText={ setSearchQuery }
-          onSubmitEditing={ handleSearch }
+    <FlatList
+      data={ data }
+      numColumns={ 2 }
+      keyExtractor={ item => item.nama_kost }
+      columnWrapperStyle={ {
+        justifyContent: 'space-between',
+        paddingHorizontal: 12,
+      } }
+      contentContainerStyle={ {
+        paddingBottom: 100,
+        // marginTop: 10,
+        backgroundColor: '#fff',
+      } }
+      refreshControl={
+        <RefreshControl
+          refreshing={ isRefreshing }
+          onRefresh={ onRefresh }
+          colors={ [Colors.blue] }
         />
+      }
+      ListHeaderComponent={
+        <>
+          <Header.Search
+            value={ searchQuery }
+            onSubmitEditing={ handleSearch }
+            onChangeText={ setSearchQuery }
+          />
+          { /* <View style={Styles.inputContainer}>
+            <Icon name="search" size={20} color="#888" style={Styles.icon} />
+            <TextInput
+              style={Styles.textInput}
+              placeholder="Cari Kost..."
+              value={searchQuery}
+              placeholderTextColor="#888"
+              onChangeText={setSearchQuery}
+              onSubmitEditing={handleSearch}
+            />
+          </View> */ }
+          { !searchQuery && <FlastlistPopular data={ data } /> }
+        </>
+      }
+      renderItem={ ({ item }) => (
         <TouchableOpacity
-          onPress={ handleSearch }
-          style={ { backgroundColor: 'red', borderRadius: 10 } }>
-          <Icon name='search' size={ 24 } style={ styles.searchIcon } />
+          style={ Styles.card }
+          onPress={ () =>
+            NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+          }>
+          <Image
+            source={
+              item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+            }
+            style={ Styles.image }
+          />
+          <View style={ Styles.textView }>
+            <Text style={ Styles.title }>{ item.nama_kost }</Text>
+            <Text style={ Styles.price }>{ item.harga }</Text>
+            <Text style={ Styles.address }>{ item.alamat }</Text>
+          </View>
         </TouchableOpacity>
-      </View>
-
-      { loadingListKost ? (
-        <Loading />
-      ) : data && data.length > 0 ? (
-        <FlatList
-          data={ data }
-          keyExtractor={ item => item.id }
-          renderItem={ ({ item }) => (
-            <View style={ styles.card }>
-              <TouchableOpacity
-                onPress={ () =>
-                  NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
-                } // Navigasi ke DetailKost
-              >
-                <Image
-                  source={
-                    item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
-                  }
-                  style={ styles.image }
-                />
-                <View style={ styles.textView }>
-                  <Text style={ styles.title }>{ item.nama_kost }</Text>
-                  <Text style={ styles.price }>{ item.harga }</Text>
-                  <Text style={ styles.address }>{ item.alamat }</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          ) }
-          numColumns={ 2 }
-          showsVerticalScrollIndicator={ false }
-        />
-      ) : (
-        <NotFound />
       ) }
-    </View>
+      ListEmptyComponent={ <NotFound /> }
+    />
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 10,
-    marginBottom: 50,
-  },
-  titleHeader: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    textAlign: 'center',
-    marginTop: 50,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 15,
-    marginBottom: 15,
-    elevation: 2,
-  },
-  searchInput: {
-    flex: 1,
-    // borderColor: '#ccc',
-    // borderWidth: 1,
-    borderRadius: 20,
-    paddingLeft: 15,
-  },
-  searchIcon: {
-    padding: 10,
-  },
-  card: {
-    width: '48%',
-    margin: 5,
-    backgroundColor: '#fff',
-    borderTopEndRadius: 20,
-    borderTopStartRadius: 20,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  image: {
-    width: '100%',
-    height: 100,
-    borderBottomWidth: 2,
-    borderBottomColor: '#000',
-  },
-  textView: {
-    marginHorizontal: 15,
-    paddingBottom: 10,
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'left',
-  },
-  price: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#FF5722',
-    marginTop: 5,
-  },
-  address: {
-    fontSize: 12,
-    color: '#555',
-    marginTop: 3,
-  },
-  notFoundContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  notFoundText: {
-    fontSize: 16,
-    color: '#555',
-  },
-});
 
 export default Search;
