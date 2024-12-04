@@ -1,12 +1,12 @@
 import Header from 'components/Header';
 import { Loading } from 'components/index';
+import PhotoSlider from 'components/Slider/PhotoSlider';
 import useKostDetail from 'hooks-app/kost/useKostDetail';
 import React, { useEffect } from 'react';
 import {
   StyleSheet,
   View,
   Text,
-  Image,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
@@ -14,7 +14,7 @@ import {
 const DetailKost = ({ route }) => {
   const id = route.params;
 
-  const { loadingGetKost, data, error } = useKostDetail(id);
+  const { loadingGetKost, data, error, handleAddFavorit } = useKostDetail(id);
 
   useEffect(() => {
     if (loadingGetKost) {
@@ -31,12 +31,21 @@ const DetailKost = ({ route }) => {
     }
   })();
 
+  const fotoArray = (() => {
+    try {
+      return JSON.parse(data.photos || '[]');
+    } catch (error) {
+      console.error('Error parsing fasilitas:', error.message);
+      return [];
+    }
+  })();
+
   return (
     <>
       <Header.Basic title='Detail Kost' size={ 24 } />
       <ScrollView style={ styles.container }>
         { /* Gambar Kost */ }
-        <Image source={ { uri: data?.thumb_image } } style={ styles.image } />
+        <PhotoSlider photos={ fotoArray } thumb={ data?.thumb_image } />
 
         { /* Nama dan Harga */ }
         <View style={ styles.header }>
@@ -75,7 +84,7 @@ const DetailKost = ({ route }) => {
 
         { /* Tombol */ }
         <View style={ styles.buttonContainer }>
-          <TouchableOpacity style={ styles.button }>
+          <TouchableOpacity style={ styles.button } onPress={ handleAddFavorit }>
             <Text style={ styles.buttonText }>Tandai</Text>
           </TouchableOpacity>
           { /* <TouchableOpacity style={[styles.button, styles.secondaryButton]}>

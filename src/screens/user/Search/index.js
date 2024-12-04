@@ -14,6 +14,7 @@ import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
 import Header from 'components/Header';
 import { Loading } from 'components/index';
+import Images from 'constant/Images';
 
 const NotFound = () => {
   return (
@@ -105,7 +106,7 @@ const Search = () => {
           }>
           <Image
             source={
-              item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+              item?.thumb_image ? { uri: item.thumb_image } : Images.iconKost
             }
             style={ Styles.image }
           />

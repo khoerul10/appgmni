@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { getKostById } from 'redux-app/kost/kostApi';
+import { addFavorit } from 'redux-app/rekomendasi/rekomendasiApi';
 
 const useKostDetail = id => {
   const dispatch = useDispatch();
@@ -20,10 +21,19 @@ const useKostDetail = id => {
     setData(getKost);
   }, [getKost]);
 
+  const handleAddFavorit = () => {
+    dispatch(addFavorit(id))
+      .unwrap()
+      .then(() => {
+        alert('Kost berhasil ditambahkan ke favorit!');
+      });
+  };
+
   return {
     loadingGetKost,
     data,
     error,
+    handleAddFavorit,
   };
 };
 

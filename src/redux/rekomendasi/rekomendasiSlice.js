@@ -1,5 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getRekomendasiFavorit, getRekomendasiUser } from './rekomendasiApi';
+import {
+  addFavorit,
+  getRekomendasiFavorit,
+  getRekomendasiUser,
+} from './rekomendasiApi';
 
 const initialState = {
   loading: false,
@@ -13,6 +17,19 @@ const rekomendasiSlice = createSlice({
   reducers: {},
 
   extraReducers: builder => {
+    builder.addCase(addFavorit.pending, state => {
+      state.loading = true;
+    });
+    builder.addCase(addFavorit.fulfilled, (state, action) => {
+      state.loading = false;
+      state.listFavorit.push(action.payload); // Tambahkan data favorit baru
+      state.error = '';
+    });
+    builder.addCase(addFavorit.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload || 'Gagal menambahkan favorit';
+    });
+
     /* List kost */
     builder.addCase(getRekomendasiFavorit.pending, state => {
       state.loading = true;

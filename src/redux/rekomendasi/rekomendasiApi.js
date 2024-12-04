@@ -19,7 +19,7 @@ export const getRekomendasiFavorit = createAsyncThunk(
 );
 
 export const getRekomendasiUser = createAsyncThunk(
-  'kost/getRekomendasiUset',
+  'kost/getRekomendasiUser',
   async(_, { rejectWithValue }) => {
     try {
       // Kirim permintaan ke endpoint /kost dengan parameter opsional
@@ -29,6 +29,23 @@ export const getRekomendasiUser = createAsyncThunk(
       return result.data; // Pastikan hanya data yang dikembalikan
     } catch (e) {
       // Menangani error dengan rejectWithValue
+      return rejectWithValue(e.response?.data || e.message);
+    }
+  },
+);
+
+// Tambahkan kost favorit
+export const addFavorit = createAsyncThunk(
+  'kost/addFavorit',
+  async(kostId, { rejectWithValue }) => {
+    try {
+      const result = await axiosInterface.post(
+        '/rekomendasi',
+        { kost_id: kostId },
+        { timeout: 3000 },
+      );
+      return result.data;
+    } catch (e) {
       return rejectWithValue(e.response?.data || e.message);
     }
   },

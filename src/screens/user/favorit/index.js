@@ -34,7 +34,7 @@ const Favorit = () => {
           NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
         }>
         <Image
-          source={ kost.thumb_image ? { uri: kost.thumb_image } : Images.iconKost }
+          source={ kost?.thumb_image ? { uri: kost.thumb_image } : Images.iconKost }
           style={ Styles.image }
         />
         <View style={ Styles.textView }>
@@ -59,7 +59,7 @@ const Favorit = () => {
       <Header.Basic title='Diminati' size='s' />
       <FlatList
         data={ data }
-        keyExtractor={ item => item.id_rekomendasi.toString() }
+        keyExtractor={ item => item.id_rekomendasi }
         contentContainerStyle={ {
           paddingBottom: 100,
           paddingHorizontal: 16,

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   FlatList,
@@ -14,6 +14,7 @@ import screenName from 'config/screenName';
 import Header from 'components/Header';
 import Icon from 'react-native-vector-icons/Feather';
 import useHome from 'hooks-app/home/useHome';
+import Images from 'constant/Images';
 
 const NotFound = () => {
   return (
@@ -46,21 +47,25 @@ const HeaderCompont = () => {
 };
 
 const FlastlistPopular = ({ data }) => {
+  if (!data || data.length === 0) {
+    return null;
+  } // Tidak render jika data kosong
+
   return (
     <View>
+      { /* Bagian Paling Banyak Diminati */ }
       <View
         style={ {
-          display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexDirection: 'row',
           paddingHorizontal: 12,
           marginTop: 15,
         } }>
-        <Text style={ { fontWeight: '600' } }>Paling banyak Diminati</Text>
+        <Text style={ { fontWeight: '600' } }>Paling Banyak Diminati</Text>
       </View>
       <FlatList
-        horizontal={ true }
+        horizontal
         style={ { paddingVertical: 10 } }
         showsHorizontalScrollIndicator={ false }
         contentContainerStyle={ { paddingHorizontal: 10 } }
@@ -70,11 +75,12 @@ const FlastlistPopular = ({ data }) => {
           <TouchableOpacity
             style={ Styles.cardPopular }
             onPress={ () =>
-              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+              item.kost_id &&
+              NavigationHelper.navigate('DetailKost', item.kost_id)
             }>
             <Image
               source={
-                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+                item?.thumb_image ? { uri: item.thumb_image } : Images.iconKost
               }
               style={ Styles.image }
             />
@@ -86,9 +92,9 @@ const FlastlistPopular = ({ data }) => {
           </TouchableOpacity>
         ) }
       />
+      { /* Bagian Terbaru */ }
       <View
         style={ {
-          display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexDirection: 'row',
@@ -102,9 +108,7 @@ const FlastlistPopular = ({ data }) => {
 };
 
 const Home = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const { loadingListKost, data, dataFav, error, onRefresh, handleSearch } =
-    useHome(searchQuery);
+  const { loadingListKost, data, dataFav, error, onRefresh } = useHome();
 
   return (
     <View style={ { flex: 1 } }>
@@ -128,12 +132,13 @@ const Home = () => {
             colors={ [Colors.blue] }
           />
         }
-        ListHeaderComponent={
-          <>{ !searchQuery && <FlastlistPopular data={ dataFav } /> }</>
-        }
+        ListHeaderComponent={ <FlastlistPopular data={ dataFav } /> }
         renderItem={ ({ item }) => (
           <TouchableOpacity
-            style={ [Styles.card, { marginTop: searchQuery ? 10 : 0 }] }
+            style={ [
+              Styles.card,
+              { marginTop: !dataFav || dataFav.length > 0 ? 10 : 0 },
+            ] }
             onPress={ () =>
               NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
             }>

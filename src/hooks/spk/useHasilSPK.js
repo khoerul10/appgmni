@@ -1,33 +1,37 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { getSPK } from 'redux-app/spk/spkAPI';
 
-const useHasilSPK = ({ filter }) => {
+const useHasilSPK = ({ filter = {} }) => {
   const dispatch = useDispatch();
   const [data, setData] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
 
   const { loading, spk, error } = useSelector(state => state.spk);
 
-  const handleSearch = () => {
-    const params = {
-      harga_id: filter.harga,
-      id_keamanan: filter.keamanan,
-      id_fasilitas: filter.fasilitas,
-      id_jarak: filter.jarak,
-      id_luas: filter.luas,
-    };
+  const params = useMemo(
+    () => ({
+      harga_id: filter.harga || null,
+      id_keamanan: filter.keamanan || null,
+      id_fasilitas: filter.fasilitas || null,
+      id_jarak: filter.jarak || null,
+      id_luas: filter.luas || null,
+    }),
+    [filter],
+  );
+
+  useEffect(() => {
     dispatch(getSPK(params));
-  };
+  }, [dispatch, params]);
 
   useEffect(() => {
     if (refreshing) {
-      handleSearch(); // Memanggil ulang pencarian saat refreshing
+      dispatch(getSPK(params)).finally(() => setRefreshing(false));
     }
-  }, [refreshing]); // Efek ini hanya dijalankan saat refreshing berubah
+  }, [dispatch, params, refreshing]);
 
   useEffect(() => {
-    setData(Array.isArray(spk) ? spk : []);
+    setData(spk);
   }, [spk]);
 
   return {
@@ -36,7 +40,6 @@ const useHasilSPK = ({ filter }) => {
     error,
     refreshing,
     setRefreshing,
-    handleSearch,
   };
 };
 
