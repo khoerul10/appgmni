@@ -14,7 +14,6 @@ import screenName from 'config/screenName';
 import Header from 'components/Header';
 import { Loading } from 'components/index';
 import useFavorit from 'hooks-app/kost/useFavorit';
-import Images from 'constant/Images';
 
 const NotFound = () => (
   <View style={ Styles.notFoundContainer }>
@@ -27,16 +26,14 @@ const Favorit = () => {
 
   const renderItem = ({ item }) => {
     const { kost = {} } = item;
+    console.log('kost', kost);
     return (
       <TouchableOpacity
         style={ Styles.card }
         onPress={ () =>
           NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
         }>
-        <Image
-          source={ kost?.thumb_image ? { uri: kost.thumb_image } : Images.iconKost }
-          style={ Styles.image }
-        />
+        <Image source={ { uri: kost.thumb_image } } style={ Styles.image } />
         <View style={ Styles.textView }>
           <Text style={ Styles.title }>
             { kost.nama_kost || 'Nama Kost Tidak Tersedia' }
@@ -56,7 +53,7 @@ const Favorit = () => {
     <Loading />
   ) : (
     <View style={ { flex: 1 } }>
-      <Header.Basic title='Diminati' size='s' />
+      <Header.Basic title='Minat Saya' size='s' />
       <FlatList
         data={ data }
         keyExtractor={ item => item.id_rekomendasi }

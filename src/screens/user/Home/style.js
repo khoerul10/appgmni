@@ -31,7 +31,7 @@ const Styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
   cardPopular: {
-    width: 190,
+    width: 180,
     marginBottom: 10,
     marginRight: 10,
     backgroundColor: '#fff',

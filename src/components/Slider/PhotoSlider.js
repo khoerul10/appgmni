@@ -46,7 +46,7 @@ const PhotoSlider = ({ photos, thumb }) => {
   return (
     <View style={ { height: 200 } }>
       { photos.length > 1 ? (
-        <Swiper autoplay={ isAutoplay } showsButtons={ false } autoplayTimeout={ 10 }>
+        <Swiper autoplay={ isAutoplay } showsButtons={ true } autoplayTimeout={ 10 }>
           { photos.map((photo, index) => (
             <TouchableOpacity key={ index } onPress={ () => openModal(photo) }>
               <Image
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
     top: '50%',
     left: '50%',
-    transform: [{ translateX: -25 }, { translateY: -25 }], // Centering trick
+    transform: [{ translateX: -5 }, { translateY: -5 }], // Centering trick
   },
   closeButtonText: {
     color: 'white',

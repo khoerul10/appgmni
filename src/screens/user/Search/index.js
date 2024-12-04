@@ -54,11 +54,11 @@ const Search = () => {
       keyExtractor={ item => item.kost_id }
       columnWrapperStyle={ {
         justifyContent: 'space-between',
-        paddingHorizontal: 12,
+        paddingHorizontal: 20,
       } }
       contentContainerStyle={ {
         paddingBottom: 100,
-        flex: 1,
+        // flex: 1,
         backgroundColor: '#fff',
       } }
       refreshControl={
@@ -75,7 +75,7 @@ const Search = () => {
             onSubmitEditing={ onSearchSubmit } // Jalankan pencarian saat Enter ditekan
             onChangeText={ setSearchQuery } // Perbarui query di state
           />
-          <View style={ { paddingHorizontal: 10 } }>
+          <View style={ { paddingHorizontal: 16 } }>
             <Text style={ { fontSize: 16 } }>
               Apakah Anda ingin menggunakan Sistem SPK?
             </Text>

@@ -66,17 +66,16 @@ const FlastlistPopular = ({ data }) => {
       </View>
       <FlatList
         horizontal
-        style={ { paddingVertical: 10 } }
+        style={ { paddingVertical: 10, paddingLeft: 10, paddingRight: 30 } }
         showsHorizontalScrollIndicator={ false }
         contentContainerStyle={ { paddingHorizontal: 10 } }
         data={ data }
-        keyExtractor={ item => item.nama_kost }
+        keyExtractor={ item => item.kost_id }
         renderItem={ ({ item }) => (
           <TouchableOpacity
             style={ Styles.cardPopular }
             onPress={ () =>
-              item.kost_id &&
-              NavigationHelper.navigate('DetailKost', item.kost_id)
+              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
             }>
             <Image
               source={
@@ -116,10 +115,10 @@ const Home = () => {
       <FlatList
         data={ data }
         numColumns={ 2 }
-        keyExtractor={ item => item.nama_kost }
+        keyExtractor={ item => item.kost_id }
         columnWrapperStyle={ {
           justifyContent: 'space-between',
-          paddingHorizontal: 12,
+          paddingHorizontal: 20,
         } }
         contentContainerStyle={ {
           paddingBottom: 100,
