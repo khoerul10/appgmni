@@ -6,7 +6,7 @@ import Home from 'screens/user/Home';
 import Search from 'screens/user/Search';
 import Settings from 'screens/user/Settings';
 import { Colors } from 'utils/colors';
-import Icon from 'react-native-vector-icons/FontAwesome5';
+import Icon from 'react-native-vector-icons/Feather';
 import { Animated, TouchableOpacity } from 'react-native';
 
 const BottomTab = createBottomTabNavigator();
@@ -15,7 +15,8 @@ const bottomTabScreenOptions = { unmountOnBlur: true };
 const bottomTabScreens = [
   { name: 'Search', component: Search, icon: 'search' },
   { name: 'Home', component: Home, icon: 'home' },
-  { name: 'Settings', component: Settings, icon: 'cog' },
+  // {name: 'Favorit', component: Home, icon: 'heart'},
+  { name: 'Settings', component: Settings, icon: 'settings' },
 ];
 
 const TabIcon = ({ focused, icon, onPress }) => {
@@ -69,7 +70,7 @@ const BottomTabNav = () => {
   return (
     <BottomTab.Navigator
       lazy={ true }
-      initialRouteName='Search'
+      initialRouteName='Home'
       tabBarOptions={ {
         keyboardHidesTabBar: false,
         showLabel: false,

@@ -1,0 +1,97 @@
+import { createSlice } from '@reduxjs/toolkit';
+import {
+  getFasilitas,
+  getJarak,
+  getLuasKamar,
+  getKeamanan,
+  getHarga,
+} from './kriteriaApi';
+
+const initialState = {
+  loading: false,
+  harga: [],
+  fasilitas: [],
+  jarak: [],
+  luasKamar: [],
+  keamanan: [],
+  error: null,
+};
+
+const kriteriaSlice = createSlice({
+  name: 'kriteria',
+  initialState,
+  reducers: {},
+  extraReducers: builder => {
+    // Handle Harga
+    builder
+      .addCase(getHarga.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getHarga.fulfilled, (state, action) => {
+        state.loading = false;
+        state.harga = action.payload.data;
+      })
+      .addCase(getHarga.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
+
+    // Handle Fasilitas
+    builder
+      .addCase(getFasilitas.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getFasilitas.fulfilled, (state, action) => {
+        state.loading = false;
+        state.fasilitas = action.payload.data;
+      })
+      .addCase(getFasilitas.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
+
+    // Handle Jarak
+    builder
+      .addCase(getJarak.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getJarak.fulfilled, (state, action) => {
+        state.loading = false;
+        state.jarak = action.payload.data;
+      })
+      .addCase(getJarak.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
+
+    // Handle Luas Kamar
+    builder
+      .addCase(getLuasKamar.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getLuasKamar.fulfilled, (state, action) => {
+        state.loading = false;
+        state.luasKamar = action.payload.data;
+      })
+      .addCase(getLuasKamar.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
+
+    // Handle Keamanan
+    builder
+      .addCase(getKeamanan.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getKeamanan.fulfilled, (state, action) => {
+        state.loading = false;
+        state.keamanan = action.payload.data;
+      })
+      .addCase(getKeamanan.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
+  },
+});
+
+export default kriteriaSlice.reducer;

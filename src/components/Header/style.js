@@ -1,10 +1,12 @@
 import { StyleSheet } from 'react-native';
+import { Colors } from 'utils/colors';
 
 const Styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: Colors.blue,
   },
   mainContainer: {
     padding: 32,

@@ -1,0 +1,88 @@
+import React from 'react';
+import {
+  View,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  Image,
+  RefreshControl,
+} from 'react-native';
+import Styles from './style';
+import { Colors } from 'utils/colors';
+import { NavigationHelper } from 'helpers/index';
+import screenName from 'config/screenName';
+import Header from 'components/Header';
+import { Loading } from 'components/index';
+import useHasilSPK from 'hooks-app/spk/useHasilSPK';
+
+const NotFound = () => {
+  return (
+    <View style={ Styles.notFoundContainer }>
+      <Text style={ Styles.notFoundText }>Tidak ada Kost ditemukan</Text>
+    </View>
+  );
+};
+
+const HasilSPK = ({ route }) => {
+  const { filter } = route.params;
+  const { loading, data, error, refreshing, setRefreshing } = useHasilSPK({
+    filter,
+  });
+
+  const onRefresh = () => {
+    setRefreshing(true); // Set refreshing ke true
+    setTimeout(() => {
+      setRefreshing(false); // Matikan refreshing setelah beberapa waktu
+    }, 2000); // Waktu delay untuk simulasikan pemanggilan ulang API
+  };
+
+  const handleSearch = () => {
+    NavigationHelper.navigate(screenName.MAIN);
+  };
+
+  return loading && !refreshing ? (
+    <Loading />
+  ) : (
+    <View>
+      <Header.Basic title='Hasil SPK' size={ 'xl' } onPress={ handleSearch } />
+      <FlatList
+        data={ data }
+        keyExtractor={ item => item.kost_id }
+        contentContainerStyle={ {
+          paddingBottom: 100,
+          paddingHorizontal: 16,
+          flexGrow: 1,
+        } }
+        refreshControl={
+          <RefreshControl
+            refreshing={ refreshing }
+            onRefresh={ onRefresh }
+            colors={ [Colors.blue] }
+          />
+        }
+        renderItem={ ({ item }) => (
+          <TouchableOpacity
+            style={ Styles.card }
+            onPress={ () =>
+              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+            }>
+            <Image
+              source={
+                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+              }
+              style={ Styles.image }
+            />
+            <View style={ Styles.textView }>
+              <Text style={ Styles.title }>{ item.nama_kost }</Text>
+              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.address }>{ item.alamat }</Text>
+            </View>
+          </TouchableOpacity>
+        ) }
+        ListEmptyComponent={ <NotFound /> }
+      />
+    </View>
+  );
+};
+
+export default HasilSPK;

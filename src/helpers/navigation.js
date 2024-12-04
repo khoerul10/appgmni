@@ -12,6 +12,15 @@ const goBack = () => {
   navigationRef.current?.goBack();
 };
 
+const goBackTwice = () => {
+  if (navigationRef.current) {
+    navigationRef.current.goBack(); // Back pertama
+    setTimeout(() => {
+      navigationRef.current?.goBack(); // Back kedua
+    }, 100); // Jeda 100ms untuk memastikan transisi berjalan mulus
+  }
+};
+
 const resetNav = (routeName, params = {}) => {
   const resetAction = CommonActions.reset({
     index: 0,
@@ -123,4 +132,5 @@ export default {
   replace,
   removeScreenFromStack,
   beforeRemove,
+  goBackTwice,
 };

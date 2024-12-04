@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   FlatList,
@@ -13,6 +13,7 @@ import { Colors } from 'utils/colors';
 import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
 import Header from 'components/Header';
+import { Loading } from 'components/index';
 
 const NotFound = () => {
   return (
@@ -22,100 +23,47 @@ const NotFound = () => {
   );
 };
 
-const FlastlistPopular = ({ data }) => {
-  return (
-    <View>
-      <View
-        style={ {
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexDirection: 'row',
-          paddingHorizontal: 12,
-          marginTop: 15,
-        } }>
-        <Text style={ { fontWeight: '600' } }>Paling banyak Diminati</Text>
-      </View>
-      <FlatList
-        horizontal={ true }
-        style={ { paddingVertical: 10 } }
-        showsHorizontalScrollIndicator={ false }
-        contentContainerStyle={ { paddingHorizontal: 10 } }
-        data={ data }
-        keyExtractor={ item => item.nama_kost }
-        renderItem={ ({ item }) => (
-          <TouchableOpacity
-            style={ Styles.cardPopular }
-            onPress={ () =>
-              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
-            }>
-            <Image
-              source={
-                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
-              }
-              style={ Styles.image }
-            />
-            <View style={ Styles.textView }>
-              <Text style={ Styles.title }>{ item.nama_kost }</Text>
-              <Text style={ Styles.price }>{ item.harga }</Text>
-              <Text style={ Styles.address }>{ item.alamat }</Text>
-            </View>
-          </TouchableOpacity>
-        ) }
-      />
-      <View
-        style={ {
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexDirection: 'row',
-          paddingHorizontal: 12,
-          marginBottom: 10,
-        } }>
-        <Text style={ { fontWeight: '600' } }>Terbaru</Text>
-      </View>
-    </View>
-  );
-};
-
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchTerm, setSearchTerm] = useState('');
-  const { loadingListKost, data, error } = useKost(searchTerm);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const {
+    loadingListKost,
+    data,
+    error,
+    handleSearch,
+    refreshing,
+    setRefreshing,
+  } = useKost();
 
-  const handleSearch = () => {
-    setSearchTerm(searchQuery);
+  const onSearchSubmit = () => {
+    handleSearch(searchQuery); // Jalankan pencarian dengan query saat Enter ditekan
   };
 
-  // Fungsi untuk menangani penyegaran
-  const onRefresh = useCallback(() => {
-    setIsRefreshing(true);
+  const onRefresh = () => {
+    setRefreshing(true);
+    handleSearch(searchQuery); // Jalankan ulang pencarian pada pull-to-refresh
+    setRefreshing(false);
+  };
 
-    // Simulasi pengambilan data (gantikan dengan API call jika diperlukan)
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 2000);
-  }, []);
-
-  return (
+  return loadingListKost && !refreshing ? (
+    <Loading />
+  ) : (
     <FlatList
       data={ data }
       numColumns={ 2 }
-      keyExtractor={ item => item.nama_kost }
+      keyExtractor={ item => item.kost_id }
       columnWrapperStyle={ {
         justifyContent: 'space-between',
         paddingHorizontal: 12,
       } }
       contentContainerStyle={ {
         paddingBottom: 100,
-        // marginTop: 10,
+        flex: 1,
         backgroundColor: '#fff',
       } }
       refreshControl={
         <RefreshControl
-          refreshing={ isRefreshing }
-          onRefresh={ onRefresh }
+          refreshing={ refreshing } // Use the refreshing state
+          onRefresh={ onRefresh } // Updated refresh function
           colors={ [Colors.blue] }
         />
       }
@@ -123,21 +71,30 @@ const Search = () => {
         <>
           <Header.Search
             value={ searchQuery }
-            onSubmitEditing={ handleSearch }
-            onChangeText={ setSearchQuery }
+            onSubmitEditing={ onSearchSubmit } // Jalankan pencarian saat Enter ditekan
+            onChangeText={ setSearchQuery } // Perbarui query di state
           />
-          { /* <View style={Styles.inputContainer}>
-            <Icon name="search" size={20} color="#888" style={Styles.icon} />
-            <TextInput
-              style={Styles.textInput}
-              placeholder="Cari Kost..."
-              value={searchQuery}
-              placeholderTextColor="#888"
-              onChangeText={setSearchQuery}
-              onSubmitEditing={handleSearch}
-            />
-          </View> */ }
-          { !searchQuery && <FlastlistPopular data={ data } /> }
+          <View style={ { paddingHorizontal: 10 } }>
+            <Text style={ { fontSize: 16 } }>
+              Apakah Anda ingin menggunakan Sistem SPK?
+            </Text>
+            <TouchableOpacity
+              style={ {
+                backgroundColor: Colors.blue,
+                padding: 10,
+                marginTop: 5,
+                borderRadius: 5,
+              } }
+              onPress={ () => NavigationHelper.navigate(screenName.Spk) }>
+              <Text style={ { color: '#fff', textAlign: 'center' } }>
+                Gunakan SPK
+              </Text>
+            </TouchableOpacity>
+
+            <Text style={ { fontSize: 20, fontWeight: 'bold', marginTop: 10 } }>
+              List Kost
+            </Text>
+          </View>
         </>
       }
       renderItem={ ({ item }) => (

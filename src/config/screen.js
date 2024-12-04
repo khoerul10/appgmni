@@ -9,6 +9,8 @@ import ResetPassword from 'screens/global/ResetPassword';
 import Menu from 'screens/admin/Menu';
 import Spk from 'screens/user/SPK';
 import DetailKost from 'screens/global/DetailKost';
+import HasilSPK from 'screens/user/HasilSPK';
+import Favorit from 'screens/user/favorit';
 
 const screenList = (name, component, options = {}) => ({
   name,
@@ -23,6 +25,8 @@ const screenRouters = [
   screenList(screenName.MAIN, Main),
   screenList(screenName.Menu, Menu),
   screenList(screenName.Spk, Spk),
+  screenList(screenName.HasilSPK, HasilSPK),
+  screenList(screenName.Favorit, Favorit),
   screenList(screenName.RESET_PASSWORD, ResetPassword),
   screenList(screenName.DetailKost, DetailKost),
 ];

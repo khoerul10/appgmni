@@ -1,27 +1,157 @@
-import React from 'react';
-import { View, Button } from 'react-native';
-import { Header } from 'components/index';
+import React, { useState } from 'react';
+import {
+  View,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  Image,
+  RefreshControl,
+} from 'react-native';
 import Styles from './style';
-import useHome from 'hooks-app/home/useHome';
-import screenName from 'config/screenName';
+import { Colors } from 'utils/colors';
 import { NavigationHelper } from 'helpers/index';
+import screenName from 'config/screenName';
+import Header from 'components/Header';
+import Icon from 'react-native-vector-icons/Feather';
+import useHome from 'hooks-app/home/useHome';
+
+const NotFound = () => {
+  return (
+    <View style={ Styles.notFoundContainer }>
+      <Text style={ Styles.notFoundText }>Tidak ada Kost ditemukan</Text>
+    </View>
+  );
+};
+
+const HeaderCompont = () => {
+  return (
+    <Header.Home
+      titleOne='satu'
+      titleTwo='dua'
+      child={
+        <View
+          style={ {
+            justifyContent: 'center',
+            alignItems: 'flex-end', // Untuk memastikan ikon berada di kanan
+            flex: 1, // Agar mengisi ruang yang tersedia di sisi kanan
+          } }>
+          <TouchableOpacity
+            onPress={ () => NavigationHelper.navigate(screenName.Favorit) }>
+            <Icon name='heart' size={ 20 } color='#888' style={ Styles.icon } />
+          </TouchableOpacity>
+        </View>
+      }
+    />
+  );
+};
+
+const FlastlistPopular = ({ data }) => {
+  return (
+    <View>
+      <View
+        style={ {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: 12,
+          marginTop: 15,
+        } }>
+        <Text style={ { fontWeight: '600' } }>Paling banyak Diminati</Text>
+      </View>
+      <FlatList
+        horizontal={ true }
+        style={ { paddingVertical: 10 } }
+        showsHorizontalScrollIndicator={ false }
+        contentContainerStyle={ { paddingHorizontal: 10 } }
+        data={ data }
+        keyExtractor={ item => item.nama_kost }
+        renderItem={ ({ item }) => (
+          <TouchableOpacity
+            style={ Styles.cardPopular }
+            onPress={ () =>
+              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+            }>
+            <Image
+              source={
+                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+              }
+              style={ Styles.image }
+            />
+            <View style={ Styles.textView }>
+              <Text style={ Styles.title }>{ item.nama_kost }</Text>
+              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.address }>{ item.alamat }</Text>
+            </View>
+          </TouchableOpacity>
+        ) }
+      />
+      <View
+        style={ {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexDirection: 'row',
+          paddingHorizontal: 12,
+          marginBottom: 10,
+        } }>
+        <Text style={ { fontWeight: '600' } }>Terbaru</Text>
+      </View>
+    </View>
+  );
+};
 
 const Home = () => {
-  const { user } = useHome();
-
-  // Fungsi untuk navigasi ke halaman SPK
-  const navigateToSPK = () => {
-    NavigationHelper.navigate(screenName.Spk); // Pindah ke halaman SPK menggunakan NavigationHelper
-  };
+  const [searchQuery, setSearchQuery] = useState('');
+  const { loadingListKost, data, dataFav, error, onRefresh, handleSearch } =
+    useHome(searchQuery);
 
   return (
-    <View style={ Styles.container }>
-      <View style={ Styles.mainContainer }>
-        <Header.Home titleOne={ user?.email } titleTwo={ user?.user } />
-      </View>
-
-      { /* Tombol Gunakan SPK */ }
-      <Button title='Gunakan SPK' onPress={ navigateToSPK } />
+    <View style={ { flex: 1 } }>
+      <HeaderCompont />
+      <FlatList
+        data={ data }
+        numColumns={ 2 }
+        keyExtractor={ item => item.nama_kost }
+        columnWrapperStyle={ {
+          justifyContent: 'space-between',
+          paddingHorizontal: 12,
+        } }
+        contentContainerStyle={ {
+          paddingBottom: 100,
+          backgroundColor: '#fff',
+        } }
+        refreshControl={
+          <RefreshControl
+            refreshing={ loadingListKost }
+            onRefresh={ onRefresh }
+            colors={ [Colors.blue] }
+          />
+        }
+        ListHeaderComponent={
+          <>{ !searchQuery && <FlastlistPopular data={ dataFav } /> }</>
+        }
+        renderItem={ ({ item }) => (
+          <TouchableOpacity
+            style={ [Styles.card, { marginTop: searchQuery ? 10 : 0 }] }
+            onPress={ () =>
+              NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
+            }>
+            <Image
+              source={
+                item.thumb_image ? { uri: item.thumb_image } : Images.iconKost
+              }
+              style={ Styles.image }
+            />
+            <View style={ Styles.textView }>
+              <Text style={ Styles.title }>{ item.nama_kost }</Text>
+              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.address }>{ item.alamat }</Text>
+            </View>
+          </TouchableOpacity>
+        ) }
+        ListEmptyComponent={ <NotFound /> }
+      />
     </View>
   );
 };

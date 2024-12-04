@@ -8,7 +8,7 @@ import rootReducer from './root.reducer';
 const persistConfig = {
   key: 'auth',
   storage: AsyncStorage,
-  whitelist: ['auth', 'home', 'profile'],
+  whitelist: ['auth', 'home', 'profile', 'rekomendasi', 'kriteria', 'spk'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

@@ -45,7 +45,7 @@ const Styles = StyleSheet.create({
   },
   card: {
     width: '48%',
-    marginRight: 5,
+    marginTop: 10,
     backgroundColor: '#fff',
     overflow: 'hidden',
     shadowColor: '#000',

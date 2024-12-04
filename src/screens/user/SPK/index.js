@@ -1,138 +1,136 @@
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  Button,
-  ScrollView,
-  TextInput,
-  TouchableOpacity,
-} from 'react-native';
-
-// Filter options
-const fasilitasOptions = ['Wifi', 'AC', 'TV', 'Dapur Umum'];
-const keamananOptions = ['24 Jam', 'CCTV', 'Keamanan Listrik'];
-const jarakOptions = ['5 km', '10 km', '15 km'];
+import React from 'react';
+import { Text, TouchableOpacity, ScrollView, View } from 'react-native';
+import { Header } from 'components/index';
+import screenName from 'config/screenName';
+import { NavigationHelper } from 'helpers/index';
+import useKriteria from 'hooks-app/kriteria/useKriteria';
+import FilterOption from './component/FilterOption';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
+import styles from './style'; // Import styles modern
 
 const Spk = () => {
-  const [uasKamar, setUasKamar] = useState('');
-  const [fasilitas, setFasilitas] = useState([]);
-  const [keamanan, setKeamanan] = useState([]);
-  const [harga, setHarga] = useState('');
-  const [jarak, setJarak] = useState('');
+  const { harga, fasilitas, jarak, luasKamar, keamanan } = useKriteria();
 
-  const handleFasilitasChange = item => {
-    setFasilitas(prev =>
-      prev.includes(item) ? prev.filter(f => f !== item) : [...prev, item],
-    );
-  };
+  const validationSchema = Yup.object().shape({
+    harga: Yup.string().required('Harga wajib dipilih'),
+    fasilitas: Yup.string().required('Fasilitas wajib dipilih'),
+    jarak: Yup.string().required('Jarak wajib dipilih'),
+    luasKamar: Yup.string().required('Luas Kamar wajib dipilih'),
+    keamanan: Yup.string().required('Keamanan wajib dipilih'),
+  });
 
-  const handleKeamananChange = item => {
-    setKeamanan(prev =>
-      prev.includes(item) ? prev.filter(f => f !== item) : [...prev, item],
-    );
-  };
+  const mapOptions = (data, labelKey = 'label', idKey = 'id') =>
+    data.map(item => ({
+      id: item[idKey],
+      label: item[labelKey],
+    }));
 
-  const handleJarakChange = item => setJarak(item);
-
-  const handleSearch = () => {
-    // Process search with applied filters
-    console.log({
-      uasKamar,
-      fasilitas,
-      keamanan,
-      harga,
-      jarak,
-    });
+  const handleSearch = values => {
+    NavigationHelper.navigate(screenName.HasilSPK, { filter: values });
   };
 
   return (
-    <View style={ { padding: 20 } }>
-      <Text style={ { fontSize: 20, fontWeight: 'bold' } }>
-        Filter Pencarian Kost
-      </Text>
+    <ScrollView style={ styles.container }>
+      <Header.Basic title='Search (SPK)' size='s' />
+      <View style={ styles.content }>
+        <Text style={ styles.title }>Filter Pencarian Kost</Text>
 
-      { /* UAS Kamar */ }
-      <TextInput
-        value={ uasKamar }
-        onChangeText={ setUasKamar }
-        placeholder='UAS Kamar'
-        style={ {
-          borderWidth: 1,
-          borderColor: '#ccc',
-          padding: 10,
-          marginBottom: 10,
-          borderRadius: 5,
-        } }
-      />
+        <Formik
+          initialValues={ {
+            harga: '',
+            fasilitas: '',
+            jarak: '',
+            luasKamar: '',
+            keamanan: '',
+          } }
+          validationSchema={ validationSchema }
+          onSubmit={ handleSearch }>
+          { ({
+            values,
+            errors,
+            touched,
+            handleChange,
+            handleSubmit,
+            setFieldValue,
+          }) => (
+            <View>
+              <FilterOption
+                title='Harga'
+                options={ mapOptions(
+                  harga.map(h => ({
+                    id: h.harga_id,
+                    label: `${new Intl.NumberFormat('id-ID', {
+                      style: 'currency',
+                      currency: 'IDR',
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0,
+                    }).format(h.min_harga)} - ${new Intl.NumberFormat('id-ID', {
+                      style: 'currency',
+                      currency: 'IDR',
+                      minimumFractionDigits: 0,
+                      maximumFractionDigits: 0,
+                    }).format(h.max_harga)}`,
+                  })),
+                ) }
+                selectedOption={ values.harga }
+                onOptionChange={ value => setFieldValue('harga', value) }
+              />
+              { touched.harga && errors.harga && (
+                <Text style={ styles.errorText }>{ errors.harga }</Text>
+              ) }
 
-      { /* Fasilitas */ }
-      <Text style={ { marginBottom: 5 } }>Fasilitas</Text>
-      { fasilitasOptions.map(item => (
-        <TouchableOpacity
-          key={ item }
-          onPress={ () => handleFasilitasChange(item) }
-          style={ { flexDirection: 'row', alignItems: 'center', marginBottom: 5 } }>
-          <Text style={ { marginRight: 10 } }>
-            { fasilitas.includes(item) ? '✔' : '✘' }
-          </Text>
-          <Text>{ item }</Text>
-        </TouchableOpacity>
-      )) }
+              <FilterOption
+                title='Jarak'
+                options={ mapOptions(jarak, 'jarak', 'id_jarak') }
+                selectedOption={ values.jarak }
+                onOptionChange={ value => setFieldValue('jarak', value) }
+              />
+              { touched.jarak && errors.jarak && (
+                <Text style={ styles.errorText }>{ errors.jarak }</Text>
+              ) }
 
-      { /* Keamanan */ }
-      <Text style={ { marginBottom: 5 } }>Keamanan</Text>
-      { keamananOptions.map(item => (
-        <TouchableOpacity
-          key={ item }
-          onPress={ () => handleKeamananChange(item) }
-          style={ { flexDirection: 'row', alignItems: 'center', marginBottom: 5 } }>
-          <Text style={ { marginRight: 10 } }>
-            { keamanan.includes(item) ? '✔' : '✘' }
-          </Text>
-          <Text>{ item }</Text>
-        </TouchableOpacity>
-      )) }
+              <FilterOption
+                title='Fasilitas'
+                options={ fasilitas.map(item => ({
+                  id: item.id_fasilitas,
+                  label: JSON.parse(item.fasilitas).join(' , '),
+                })) }
+                selectedOption={ values.fasilitas }
+                onOptionChange={ value => setFieldValue('fasilitas', value) }
+              />
+              { touched.fasilitas && errors.fasilitas && (
+                <Text style={ styles.errorText }>{ errors.fasilitas }</Text>
+              ) }
 
-      { /* Harga */ }
-      <TextInput
-        value={ harga }
-        onChangeText={ setHarga }
-        placeholder='Harga Maksimal'
-        keyboardType='numeric'
-        style={ {
-          borderWidth: 1,
-          borderColor: '#ccc',
-          padding: 10,
-          marginBottom: 10,
-          borderRadius: 5,
-        } }
-      />
+              <FilterOption
+                title='Keamanan'
+                options={ mapOptions(keamanan, 'keamanan', 'id_keamanan') }
+                selectedOption={ values.keamanan }
+                onOptionChange={ value => setFieldValue('keamanan', value) }
+              />
+              { touched.keamanan && errors.keamanan && (
+                <Text style={ styles.errorText }>{ errors.keamanan }</Text>
+              ) }
 
-      { /* Jarak */ }
-      <Text style={ { marginBottom: 5 } }>Jarak</Text>
-      { jarakOptions.map(item => (
-        <TouchableOpacity
-          key={ item }
-          onPress={ () => handleJarakChange(item) }
-          style={ { flexDirection: 'row', alignItems: 'center', marginBottom: 5 } }>
-          <Text style={ { marginRight: 10 } }>{ jarak === item ? '✔' : '✘' }</Text>
-          <Text>{ item }</Text>
-        </TouchableOpacity>
-      )) }
+              <FilterOption
+                title='Luas Kamar'
+                options={ mapOptions(luasKamar, 'luas', 'id_luas') }
+                selectedOption={ values.luasKamar }
+                onOptionChange={ value => setFieldValue('luasKamar', value) }
+              />
+              { touched.luasKamar && errors.luasKamar && (
+                <Text style={ styles.errorText }>{ errors.luasKamar }</Text>
+              ) }
 
-      { /* Tombol Pencarian */ }
-      <Button title='Cari Kost' onPress={ handleSearch } />
-
-      { /* Hasil */ }
-      <ScrollView style={ { marginTop: 20 } }>
-        <Text style={ { fontSize: 18, fontWeight: 'bold' } }>Hasil Pencarian:</Text>
-        <Text>{ `Kamar: ${uasKamar}` }</Text>
-        <Text>{ `Fasilitas: ${fasilitas.join(', ')}` }</Text>
-        <Text>{ `Keamanan: ${keamanan.join(', ')}` }</Text>
-        <Text>{ `Harga: ${harga}` }</Text>
-        <Text>{ `Jarak: ${jarak}` }</Text>
-      </ScrollView>
-    </View>
+              <TouchableOpacity style={ styles.button } onPress={ handleSubmit }>
+                <Text style={ styles.buttonText }>Terapkan</Text>
+              </TouchableOpacity>
+            </View>
+          ) }
+        </Formik>
+      </View>
+    </ScrollView>
   );
 };
 

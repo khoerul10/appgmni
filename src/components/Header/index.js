@@ -11,10 +11,10 @@ const Login = ({ titleOne, titleTwo }) => {
   return (
     <View style={ Styles.container }>
       <View style={ { flex: 1 } }>
-        <Text weight='bold' color={ Colors.white } size='xl'>
+        <Text weight='bold' color={ Colors.blue } size='xl'>
           { titleOne }
         </Text>
-        <Text weight='medium' color={ Colors.white } size='s'>
+        <Text weight='medium' color={ Colors.blue } size='s'>
           { titleTwo }
         </Text>
       </View>
@@ -25,13 +25,13 @@ const Login = ({ titleOne, titleTwo }) => {
   );
 };
 
-const Home = ({ titleOne, titleTwo }) => {
+const Home = ({ titleOne, titleTwo, img, child }) => {
   return (
     <View style={ Styles.container }>
       <View
         style={ {
           flex: 1,
-          paddingTop: 15,
+          padding: 15,
           flexDirection: 'row',
           alignItems: 'center',
         } }>
@@ -45,24 +45,31 @@ const Home = ({ titleOne, titleTwo }) => {
             justifyContent: 'center',
             alignItems: 'center',
           } }>
-          <Text size='xl' weight='bold' color={ Colors.white }>
-            { titleOne?.substring(1, 0) }
-          </Text>
+          { img ? (
+            <Text size='xl' weight='bold' color={ Colors.white }>
+              { titleOne?.substring(1, 0) }
+            </Text>
+          ) : (
+            <Text size='xl' weight='bold' color={ Colors.white }>
+              img
+            </Text>
+          ) }
         </View>
         <View>
           <Text weight='semibold' color={ Colors.white } size='m'>
             { titleOne }
           </Text>
-          <Text weight='regular' color={ Colors.white } size='xs'>
+          <Text weight='regular' color={ Colors.grey } size='xs'>
             { titleTwo }
           </Text>
         </View>
       </View>
+      { child }
     </View>
   );
 };
 
-const Basic = ({ title, size, child }) => {
+const Basic = ({ title, size, onPress, child }) => {
   return (
     <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 15 } }>
       <View style={ Styles.wrapper }>
@@ -70,7 +77,7 @@ const Basic = ({ title, size, child }) => {
           <TouchableOpacity
             style={ Styles.btnBack }
             activeOpacity={ 0.8 }
-            onPress={ () => NavigationHelper.goBack() }>
+            onPress={ !onPress ? () => NavigationHelper.goBack() : onPress }>
             <Icon name='chevron-left' size={ 20 } color={ Colors.white } />
           </TouchableOpacity>
           <Text
