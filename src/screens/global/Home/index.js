@@ -15,6 +15,7 @@ import Header from 'components/Header';
 import Icon from 'react-native-vector-icons/Feather';
 import useHome from 'hooks-app/home/useHome';
 import Images from 'constant/Images';
+import { useSelector } from 'react-redux';
 
 const NotFound = () => {
   return (
@@ -25,10 +26,12 @@ const NotFound = () => {
 };
 
 const HeaderCompont = () => {
+  const { user } = useSelector(state => state.auth);
+
   return (
     <Header.Home
-      titleOne='satu'
-      titleTwo='dua'
+      titleOne={ user.name }
+      titleTwo={ user.email }
       child={
         <View
           style={ {
@@ -111,7 +114,7 @@ const Home = () => {
 
   return (
     <View style={ { flex: 1 } }>
-      <HeaderCompont />
+      <HeaderCompont title />
       <FlatList
         data={ data }
         numColumns={ 2 }

@@ -2,12 +2,14 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Styles from './style';
 import { NavigationHelper } from 'helpers/index';
-import Home from 'screens/user/Home';
-import Search from 'screens/user/Search';
-import Settings from 'screens/user/Settings';
+import Home from 'screens/global/Home';
+import Search from 'screens/global/Search';
+import Settings from 'screens/global/Settings';
 import { Colors } from 'utils/colors';
 import Icon from 'react-native-vector-icons/Feather';
 import { Animated, TouchableOpacity } from 'react-native';
+// import {useSelector} from 'react-redux';
+// import Menu from 'screens/admin/Menu';
 
 const BottomTab = createBottomTabNavigator();
 const bottomTabScreenOptions = { unmountOnBlur: true };
@@ -15,9 +17,18 @@ const bottomTabScreenOptions = { unmountOnBlur: true };
 const bottomTabScreens = [
   { name: 'Search', component: Search, icon: 'search' },
   { name: 'Home', component: Home, icon: 'home' },
-  // {name: 'Favorit', component: Home, icon: 'heart'},
   { name: 'Settings', component: Settings, icon: 'settings' },
+  // tambahak menu jika user.role adalah admin
 ];
+
+// const {user} = useSelector(state => state.auth); // Ambil informasi user dari state
+// if (user.role === 'admin') {
+//   bottomTabScreens.push({
+//     name: 'Menu',
+//     component: Menu, // Pastikan `AdminPanel` sudah diimport
+//     icon: 'shield',
+//   });
+// }
 
 const TabIcon = ({ focused, icon, onPress }) => {
   const animatedValue = new Animated.Value(1);

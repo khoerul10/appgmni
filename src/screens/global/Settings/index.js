@@ -8,28 +8,11 @@ import useSetting from 'hooks-app/setting/useSetting';
 
 const Settings = () => {
   const { generalMenu, user } = useSetting();
-  // const dispatch = useDispatch();
-  // const { user } = useSelector(state => state.auth);
-
-  // const generalMenu = [
-  //   {
-  //     id: 1,
-  //     name: 'Version',
-  //     icon: 'code-branch',
-  //     version: packageJson.version,
-  //   },
-  //   {
-  //     id: 2,
-  //     name: 'Logout',
-  //     icon: 'sign-out-alt',
-  //     onClick: () => dispatch(logout()),
-  //   },
-  // ];
 
   return (
     <View style={ Styles.container }>
       <View style={ Styles.mainContainer }>
-        <Header.Home titleOne={ user?.user } titleTwo={ user?.email } />
+        <Header.Home titleOne={ user?.name } titleTwo={ user?.email } />
       </View>
       <View
         style={ { flex: 1, backgroundColor: Colors.whiteGrey, paddingLeft: 20 } }>

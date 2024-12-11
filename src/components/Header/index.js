@@ -25,7 +25,7 @@ const Login = ({ titleOne, titleTwo }) => {
   );
 };
 
-const Home = ({ titleOne, titleTwo, img, child }) => {
+const Home = ({ titleOne, titleTwo, child }) => {
   return (
     <View style={ Styles.container }>
       <View
@@ -45,15 +45,9 @@ const Home = ({ titleOne, titleTwo, img, child }) => {
             justifyContent: 'center',
             alignItems: 'center',
           } }>
-          { img ? (
-            <Text size='xl' weight='bold' color={ Colors.white }>
-              { titleOne?.substring(1, 0) }
-            </Text>
-          ) : (
-            <Text size='xl' weight='bold' color={ Colors.white }>
-              img
-            </Text>
-          ) }
+          <Text size='xl' weight='bold' color={ Colors.white }>
+            { titleOne?.substring(1, 0) }
+          </Text>
         </View>
         <View>
           <Text weight='semibold' color={ Colors.white } size='m'>
