@@ -10,4 +10,9 @@ export default {
   DetailKost: 'detailkost',
   RESET_PASSWORD: 'ResetPassword',
   FORGET_PASSWORD_SCREEN: 'forgetPasswordScreen',
+  // admin
+  Kost: 'kost',
+  KostEdit: 'kostEdit',
+  KostAdd: 'kostAdd',
+  TabAdmin: 'tabAdmin',
 };

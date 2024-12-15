@@ -11,6 +11,10 @@ import Spk from 'screens/global/SPK';
 import DetailKost from 'screens/global/DetailKost';
 import HasilSPK from 'screens/global/HasilSPK';
 import Favorit from 'screens/global/favorit';
+import Kost from 'screens/admin/Kost';
+import KostEdit from 'screens/admin/Kost/KostEdit';
+import KostAdd from 'screens/admin/Kost/KostAdd';
+import TabAdmin from 'components/BottomTab/TabAdmin';
 
 const screenList = (name, component, options = {}) => ({
   name,
@@ -29,6 +33,10 @@ const screenRouters = [
   screenList(screenName.Favorit, Favorit),
   screenList(screenName.RESET_PASSWORD, ResetPassword),
   screenList(screenName.DetailKost, DetailKost),
+  screenList(screenName.Kost, Kost),
+  screenList(screenName.KostEdit, KostEdit),
+  screenList(screenName.KostAdd, KostAdd),
+  screenList(screenName.TabAdmin, TabAdmin),
 ];
 
 export default screenRouters;
