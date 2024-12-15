@@ -31,14 +31,14 @@ const Styles = StyleSheet.create({
   menuContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
   },
   menuButton: {
     backgroundColor: '#FFF',
     borderRadius: 10,
     padding: 20,
     margin: 10,
-    width: 120,
+    width: 165,
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },

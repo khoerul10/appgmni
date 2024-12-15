@@ -1,20 +1,41 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getKostById, getListKost } from './kostApi';
+import { createKost, getKostById, getListKost } from './kostApi';
 
 const initialState = {
   loadingListKost: false,
   loadingGetKost: false,
+  kosts: [],
   listKost: [],
   getKost: {},
+  loading: false,
+  error: null,
+  successMessage: null,
 };
 
-const profileSlice = createSlice({
-  name: 'profile',
+const kostSlice = createSlice({
+  name: 'kost',
   initialState,
   reducers: {},
 
   extraReducers: builder => {
     /* List kost */
+    // add kost
+    builder
+      .addCase(createKost.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.successMessage = null;
+      })
+      .addCase(createKost.fulfilled, (state, action) => {
+        state.loading = false;
+        state.kosts.push(action.payload);
+        state.successMessage = 'Kost berhasil dibuat';
+      })
+      .addCase(createKost.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || 'Terjadi kesalahan';
+      });
+
     builder.addCase(getListKost.pending, state => {
       state.loadingListKost = true;
     });
@@ -49,4 +70,4 @@ const profileSlice = createSlice({
   },
 });
 
-export default profileSlice.reducer;
+export default kostSlice.reducer;

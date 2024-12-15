@@ -1,6 +1,24 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axiosInterface from 'utils/axios';
 
+// Thunk untuk mengirim data kost
+export const createKost = createAsyncThunk(
+  'kost/createKost',
+  async(data, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.post('/kost', data);
+      console.log('response', response);
+
+      return response.data;
+    } catch (error) {
+      console.error('Error creating kost:', error);
+      return rejectWithValue(
+        error.response?.data || error.message || 'An error occurred',
+      );
+    }
+  },
+);
+
 // cek kost
 export const getListKost = createAsyncThunk(
   'kost/getListKost',

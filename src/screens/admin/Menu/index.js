@@ -3,26 +3,20 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Styles from './style';
 import { menuAdmin } from './constant/menuAdmin';
+import { Header } from 'components/index';
 
 const Menu = () => {
   return (
     <>
+      <Header.Basic title='Master Data' />
       <View style={ Styles.container }>
         { /* Header Illustration */ }
-        <View style={ Styles.headerContainer }>
-          <FontAwesome5
-            name='building'
-            size={ 100 }
-            color='#ccc'
-            style={ Styles.illustration }
-          />
-        </View>
 
         { /* Title */ }
-        <Text style={ Styles.title }>Get Kost</Text>
-        <Text style={ Styles.subtitle }>
+        { /* <Text style={Styles.title}>Get Kost</Text>
+        <Text style={Styles.subtitle}>
           Temukan tempat tinggal sementara yang sesuai dengan keinginan anda
-        </Text>
+        </Text> */ }
 
         { /* Menu Buttons */ }
         <View style={ Styles.menuContainer }>
@@ -46,11 +40,6 @@ const Menu = () => {
             </TouchableOpacity>
           )) }
         </View>
-
-        { /* Logout Button */ }
-        <TouchableOpacity style={ Styles.logoutButton }>
-          <Text style={ Styles.logoutText }>Back</Text>
-        </TouchableOpacity>
       </View>
     </>
   );
