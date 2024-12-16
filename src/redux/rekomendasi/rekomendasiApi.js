@@ -50,3 +50,15 @@ export const addFavorit = createAsyncThunk(
     }
   },
 );
+
+export const deleteFavorit = createAsyncThunk(
+  'kost/deleteFavorit',
+  async(id, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.delete(`/rekomendasi/${id}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(e.response?.data || e.message);
+    }
+  },
+);

@@ -83,23 +83,14 @@ const FlastlistPopular = ({ data }) => {
             />
             <View style={ Styles.textView }>
               <Text style={ Styles.title }>{ item.nama_kost }</Text>
-              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.price }>
+                Rp. { item?.harga ? item.harga.toLocaleString('id-ID') : '0' }
+              </Text>
               <Text style={ Styles.address }>{ item.alamat }</Text>
             </View>
           </TouchableOpacity>
         ) }
       />
-      { /* Bagian Terbaru */ }
-      <View
-        style={ {
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexDirection: 'row',
-          paddingHorizontal: 12,
-          marginBottom: 10,
-        } }>
-        <Text style={ { fontWeight: '600' } }>Terbaru</Text>
-      </View>
     </View>
   );
 };
@@ -129,13 +120,22 @@ const Home = () => {
             colors={ [Colors.blue] }
           />
         }
-        ListHeaderComponent={ <FlastlistPopular data={ dataFav } /> }
+        ListHeaderComponent={
+          <View
+            style={ {
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexDirection: 'row',
+              paddingHorizontal: 12,
+              marginTop: 10,
+            } }>
+            <Text style={ { fontWeight: '600' } }>Terbaru</Text>
+          </View>
+        }
+        ListFooterComponent={ <FlastlistPopular data={ dataFav } /> }
         renderItem={ ({ item }) => (
           <TouchableOpacity
-            style={ [
-              Styles.card,
-              { marginTop: !dataFav || dataFav.length > 0 ? 10 : 0 },
-            ] }
+            style={ [Styles.card] }
             onPress={ () =>
               NavigationHelper.navigate(screenName.DetailKost, item.kost_id)
             }>
@@ -147,7 +147,9 @@ const Home = () => {
             />
             <View style={ Styles.textView }>
               <Text style={ Styles.title }>{ item.nama_kost }</Text>
-              <Text style={ Styles.price }>{ item.harga }</Text>
+              <Text style={ Styles.price }>
+                Rp. { item?.harga ? item.harga.toLocaleString('id-ID') : '0' }
+              </Text>
               <Text style={ Styles.address }>{ item.alamat }</Text>
             </View>
           </TouchableOpacity>

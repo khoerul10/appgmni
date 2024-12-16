@@ -54,7 +54,7 @@ const Styles = StyleSheet.create({
     border: 'none',
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
-    marginBottom: 10,
+    marginVertical: 10,
   },
   image: {
     width: '100%',

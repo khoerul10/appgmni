@@ -52,3 +52,15 @@ export const getKostById = createAsyncThunk(
     }
   },
 );
+
+export const deleteKost = createAsyncThunk(
+  'kost/deleteKost',
+  async(id, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.delete(`/kost/${id}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(e.response?.data || e.message);
+    }
+  },
+);

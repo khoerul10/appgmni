@@ -18,15 +18,28 @@ const useHome = () => {
   const handleSearch = query => {
     const params = {
       search: query,
+      limit: 6,
     };
     dispatch(getListKost(params));
     dispatch(getRekomendasiFavorit());
+  };
+
+  // Refresh function to reload data
+  const refreshData = () => {
+    setRefreshing(true);
+    handleSearch(initialQuery);
+    setRefreshing(false);
   };
 
   useEffect(() => {
     // Panggil data awal saat komponen pertama kali diakses
     handleSearch(initialQuery);
   }, [dispatch, initialQuery]);
+
+  useEffect(() => {
+    // Listen for changes in the page or component lifecycle
+    refreshData();
+  }, [refreshing]); // Trigger refresh when the 'refreshing' state changes
 
   useEffect(() => {
     setData(Array.isArray(listKost) ? listKost : []);
@@ -41,6 +54,7 @@ const useHome = () => {
     refreshing, // Return the refreshing state
     setRefreshing, // Return the function to set refreshing state
     handleSearch, // Fungsi handleSearch untuk pencarian
+    refreshData, // Return the refresh function to trigger a reload
   };
 };
 

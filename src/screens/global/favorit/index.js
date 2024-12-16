@@ -23,13 +23,8 @@ const NotFound = () => (
 );
 
 const Favorit = () => {
-  const { loading, data, error, refreshing, refreshData, deleteFavorit } =
+  const { loading, data, error, refreshing, refreshData, handleDelete } =
     useFavorit();
-
-  const handleDelete = id => {
-    // Panggil fungsi untuk menghapus favorit berdasarkan id
-    deleteFavorit(id);
-  };
 
   const renderItem = ({ item }) => {
     const { kost = {} } = item;

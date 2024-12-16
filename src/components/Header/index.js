@@ -117,7 +117,7 @@ const Tester = ({ title, size, child, isCamera, onPressCamera }) => {
 
 const Search = ({ value, onChangeText, onSubmitEditing, child }) => {
   return (
-    <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 15 } }>
+    <View style={ { backgroundColor: Colors.blue, paddingHorizontal: 5 } }>
       <View style={ Styles.wrapper }>
         <View style={ Styles.inputContainer }>
           <TextInput

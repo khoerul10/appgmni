@@ -1,6 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
-import { getListKost } from 'redux-app/kost/kostApi';
+import { deleteKost, getListKost } from 'redux-app/kost/kostApi';
+import { Alert } from 'react-native';
+import { NavigationHelper } from 'helpers/index';
+import screenName from 'config/screenName';
 
 const useKost = () => {
   const dispatch = useDispatch();
@@ -28,6 +31,51 @@ const useKost = () => {
     setData(Array.isArray(listKost) ? listKost : []);
   }, [listKost]);
 
+  const handleAdd = () => {
+    NavigationHelper.navigate(screenName.KostAdd);
+  };
+
+  const handleView = id => {
+    NavigationHelper.navigate(screenName.DetailKost, id);
+  };
+
+  const handleDelete = id => {
+    // Tampilkan dialog konfirmasi
+    Alert.alert(
+      'Konfirmasi Penghapusan', // Judul dialog
+      'Apakah Anda yakin ingin menghapus kost ini?', // Pesan dialog
+      [
+        {
+          text: 'Batal', // Teks tombol batal
+          style: 'cancel', // Gaya tombol batal
+        },
+        {
+          text: 'Hapus', // Teks tombol konfirmasi
+          style: 'destructive', // Gaya tombol konfirmasi
+          onPress: () => {
+            // Lanjutkan dengan penghapusan jika pengguna mengonfirmasi
+            dispatch(deleteKost(id))
+              .then(() => {
+                // Tampilkan pesan berhasil
+                alert('Data berhasil dihapus.');
+                // Refresh data setelah penghapusan
+                handleSearch(initialQuery);
+              })
+              .catch(err => {
+                // Tampilkan pesan error jika gagal
+                alert(`Gagal menghapus data: ${err.message}`);
+              });
+          },
+        },
+      ],
+      { cancelable: true }, // Dialog dapat ditutup dengan menekan area di luar
+    );
+  };
+
+  const handleEdit = id => {
+    alert(`Edit Kost ID: ${id}`);
+  };
+
   return {
     loadingListKost,
     data,
@@ -35,6 +83,10 @@ const useKost = () => {
     refreshing, // Return the refreshing state
     setRefreshing, // Return the function to set refreshing state
     handleSearch, // Fungsi handleSearch untuk pencarian
+    handleDelete,
+    handleAdd,
+    handleView,
+    handleEdit,
   };
 };
 

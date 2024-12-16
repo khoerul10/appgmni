@@ -60,7 +60,9 @@ const DetailKost = ({ route }) => {
         { /* Nama dan Harga */ }
         <View style={ styles.header }>
           <Text style={ styles.title }>{ data?.nama_kost }</Text>
-          <Text style={ styles.price }>Rp { data?.harga } / bulan</Text>
+          <Text style={ styles.price }>
+            Rp { data?.harga ? data?.harga.toLocaleString('id-ID') : '0' } / bulan
+          </Text>
         </View>
 
         { /* Deskripsi */ }
