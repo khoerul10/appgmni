@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { createKost, getKostById, getListKost } from './kostApi';
+import { createKost, getKostById, getListKost, updateKost } from './kostApi';
 
 const initialState = {
   loadingListKost: false,
@@ -67,6 +67,27 @@ const kostSlice = createSlice({
       state.getKost = action.payload;
       state.error = action.payload.response?.data?.message;
     });
+
+    builder
+      .addCase(updateKost.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.successMessage = null;
+      })
+      .addCase(updateKost.fulfilled, (state, action) => {
+        state.loading = false;
+        const index = state.kosts.findIndex(
+          kost => kost.id === action.payload.id,
+        );
+        if (index !== -1) {
+          state.kosts[index] = action.payload;
+        }
+        state.successMessage = 'Kost berhasil diupdate';
+      })
+      .addCase(updateKost.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || 'Terjadi kesalahan';
+      });
   },
 });
 

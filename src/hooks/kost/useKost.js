@@ -10,7 +10,7 @@ const useKost = () => {
   const [data, setData] = useState([]);
   const [initialQuery] = useState(''); // Query default saat pertama kali
   const [refreshing, setRefreshing] = useState(false); // Added state for refresh control
-
+  const [isRefreshing, setIsRefreshing] = useState(false);
   // Mengambil state loading, list, dan error dari Redux store
   const { loadingListKost, listKost, error } = useSelector(state => state.kost);
 
@@ -36,7 +36,7 @@ const useKost = () => {
   };
 
   const handleView = id => {
-    NavigationHelper.navigate(screenName.DetailKost, id);
+    NavigationHelper.navigate(screenName.KostEdit, id);
   };
 
   const handleDelete = id => {
@@ -76,6 +76,14 @@ const useKost = () => {
     alert(`Edit Kost ID: ${id}`);
   };
 
+  const onRefresh = () => {
+    setIsRefreshing(true);
+    handleSearch(initialQuery);
+    setTimeout(() => {
+      setIsRefreshing(false);
+    }, 2000);
+  };
+
   return {
     loadingListKost,
     data,
@@ -87,6 +95,8 @@ const useKost = () => {
     handleAdd,
     handleView,
     handleEdit,
+    isRefreshing,
+    onRefresh,
   };
 };
 

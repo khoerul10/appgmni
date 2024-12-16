@@ -15,8 +15,9 @@ import useKost from 'hooks-app/kost/useKost';
 import { Header } from 'components/index';
 
 const Kost = () => {
-  const { data, handleAdd, handleDelete, handleView } = useKost();
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { data, handleAdd, handleDelete, handleView, isRefreshing, onRefresh } =
+    useKost();
+
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleSearch = query => {
@@ -24,12 +25,6 @@ const Kost = () => {
   };
 
   // Refresh handler
-  const onRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 2000);
-  };
 
   // Filter data based on search query
   const filteredData = data.filter(item =>

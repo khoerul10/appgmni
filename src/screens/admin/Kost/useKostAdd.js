@@ -58,6 +58,7 @@ const useKostAdd = () => {
     formData.append('harga', values.harga.toString()); // Ensure harga is a string
     formData.append('deskripsi', values.deskripsi);
     formData.append('alamat', values.alamat);
+    formData.append('jenis_kost', values.jenisKost);
     formData.append('fasilitas_id', values.fasilitas.toString());
     formData.append('jarak_id', values.jarak.toString());
     formData.append('keamanan_id', values.keamanan.toString());

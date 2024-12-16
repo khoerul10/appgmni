@@ -1,85 +1,277 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
+import React, { Suspense, useEffect } from 'react';
+import {
+  View,
+  TextInput,
+  TouchableOpacity,
+  Text,
+  Image,
+  Modal,
+  ScrollView,
+} from 'react-native';
+import { Formik } from 'formik';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import styles from './styles';
+import { Header, CheckBoxFilter } from 'components/index';
+import { validationKost } from 'utils/validationUtils';
+import useKostEdit from './useKostEdit';
 
-const KostEdit = ({ route, navigation }) => {
-  const { kostId } = route.params; // Get the ID of the selected Kost
-  const [kost, setKost] = useState({
-    name: '',
-    price: '',
-    location: '',
-    rating: '',
-  });
+const Loading = React.lazy(() => import('../../../components/Loading'));
 
-  useEffect(() => {
-    // Fetch the Kost details based on kostId and set it to state
-    const selectedKost = data.find(k => k.id === kostId);
-    if (selectedKost) {
-      setKost({
-        name: selectedKost.name,
-        price: selectedKost.price,
-        location: selectedKost.location,
-        rating: selectedKost.rating,
-      });
-    }
-  }, [kostId]);
-
-  const handleSave = () => {
-    // Update the Kost details (you can integrate API call or local state updates here)
-    console.log('Updated Kost:', kost);
-    navigation.goBack(); // Go back to the previous screen
-  };
+const KostEdit = ({ route }) => {
+  const id = route.params;
+  const {
+    images,
+    handleImagePick,
+    handleDeleteImage,
+    handleSubmit,
+    isModalVisible,
+    setModalVisible,
+    modalImage,
+    setModalImage,
+    isSuccessModalVisible,
+    setSuccessModalVisible,
+    loading,
+    keamanan,
+    fasilitas,
+    jarak,
+    luasKamar,
+    getKost,
+  } = useKostEdit(id);
 
   return (
     <View style={ styles.container }>
-      <Text style={ styles.title }>Edit Kost</Text>
-      <TextInput
-        style={ styles.input }
-        placeholder='Nama Kost'
-        value={ kost.name }
-        onChangeText={ text => setKost({ ...kost, name: text }) }
-      />
-      <TextInput
-        style={ styles.input }
-        placeholder='Harga'
-        value={ kost.price }
-        onChangeText={ text => setKost({ ...kost, price: text }) }
-      />
-      <TextInput
-        style={ styles.input }
-        placeholder='Lokasi'
-        value={ kost.location }
-        onChangeText={ text => setKost({ ...kost, location: text }) }
-      />
-      <TextInput
-        style={ styles.input }
-        placeholder='Rating'
-        value={ kost.rating }
-        onChangeText={ text => setKost({ ...kost, rating: text }) }
-      />
-      <Button title='Save' onPress={ handleSave } />
+      <Header.Basic title='Edit Kost' />
+      <ScrollView style={ styles.scrollContainer }>
+        <Formik
+          initialValues={ {
+            namaKost: getKost?.nama_kost || '',
+            // harga: formattedHarga || '',
+            harga: getKost?.harga?.toString() || '',
+            keamanan: getKost?.keamanan_id || '',
+            fasilitas: getKost?.fasilitas_id || '',
+            luasKamar: getKost?.luas_id || '',
+            jarak: getKost?.jarak_id || '',
+            jenisKost: getKost?.jenis_kost || '',
+            alamat: getKost?.alamat || '',
+            deskripsi: getKost?.deskripsi || '',
+          } }
+          enableReinitialize={ true }
+          validationSchema={ validationKost }
+          onSubmit={ values => handleSubmit(values) }>
+          { ({
+            handleChange,
+            handleBlur,
+            handleSubmit,
+            setFieldValue,
+            values,
+            errors,
+            touched,
+            validateForm, // Added validateForm to trigger manual validation
+          }) => {
+            useEffect(() => {
+              setFieldValue('images', images); // Update images in form when images state changes
+              validateForm(); // Trigger validation after updating images
+            }, [images, setFieldValue, validateForm]);
+
+            return (
+              <>
+                <Text style={ styles.label }>Nama Kost* :</Text>
+                <TextInput
+                  placeholder='Masukkan Nama Kost'
+                  value={ values.namaKost }
+                  onChangeText={ handleChange('namaKost') }
+                  onBlur={ handleBlur('namaKost') }
+                  style={ styles.input }
+                />
+                { touched.namaKost && errors.namaKost && (
+                  <Text style={ styles.errorText }>{ errors.namaKost }</Text>
+                ) }
+
+                <Text style={ styles.label }>Harga Kost* :</Text>
+                <TextInput
+                  placeholder='Masukkan Harga Kost'
+                  value={ values.harga }
+                  onChangeText={ handleChange('harga') }
+                  onBlur={ handleBlur('harga') }
+                  style={ styles.input }
+                />
+                { touched.harga && errors.harga && (
+                  <Text style={ styles.errorText }>{ errors.harga }</Text>
+                ) }
+
+                <CheckBoxFilter
+                  title='Keamanan Kost*'
+                  options={ keamanan }
+                  selectedOption={ values.keamanan }
+                  onOptionChange={ value => setFieldValue('keamanan', value) }
+                  valueKey='id_keamanan'
+                  labelKey='keamanan'
+                />
+                { touched.keamanan && errors.keamanan && (
+                  <Text style={ styles.errorText }>{ errors.keamanan }</Text>
+                ) }
+
+                <CheckBoxFilter
+                  title='Fasilitas Kost*'
+                  options={ fasilitas }
+                  selectedOption={ values.fasilitas }
+                  onOptionChange={ value => setFieldValue('fasilitas', value) }
+                  valueKey='id_fasilitas'
+                  labelKey='fasilitas'
+                />
+                { touched.fasilitas && errors.fasilitas && (
+                  <Text style={ styles.errorText }>{ errors.fasilitas }</Text>
+                ) }
+
+                <CheckBoxFilter
+                  title='luas Kost*'
+                  options={ luasKamar }
+                  selectedOption={ values.luasKamar }
+                  onOptionChange={ value => setFieldValue('luasKamar', value) }
+                  valueKey='id_luas'
+                  labelKey='luas'
+                />
+                { touched.luasKamar && errors.luasKamar && (
+                  <Text style={ styles.errorText }>{ errors.luasKamar }</Text>
+                ) }
+
+                <CheckBoxFilter
+                  title='Jarak Kost*'
+                  options={ jarak }
+                  selectedOption={ values.jarak }
+                  onOptionChange={ value => setFieldValue('jarak', value) }
+                  valueKey='id_jarak'
+                  labelKey='jarak'
+                  endLabel='satuan'
+                />
+                { touched.jarak && errors.jarak && (
+                  <Text style={ styles.errorText }>{ errors.jarak }</Text>
+                ) }
+
+                <CheckBoxFilter
+                  title='Jenis Kost*'
+                  options={ [
+                    { id: 'pria', label: 'Pria' },
+                    { id: 'wanita', label: 'Wanita' },
+                    { id: 'campur', label: 'Campur' },
+                  ] }
+                  selectedOption={ values.jenisKost }
+                  onOptionChange={ value => setFieldValue('jenisKost', value) }
+                />
+
+                <Text style={ styles.label }>Photo Kost* :</Text>
+                { touched.images && errors.images && (
+                  <Text style={ styles.errorText }>{ errors.images }</Text>
+                ) }
+
+                <View style={ styles.imageContainer }>
+                  { images.map((image, index) => (
+                    <View key={ index } style={ styles.imageWrapper }>
+                      <TouchableOpacity
+                        onPress={ () => {
+                          setModalImage(image);
+                          setModalVisible(true);
+                        } }>
+                        <Image
+                          source={ { uri: image.path } }
+                          style={ styles.imageSmallPreview }
+                        />
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={ styles.deleteIcon }
+                        onPress={ () => {
+                          handleDeleteImage(index);
+                        } }>
+                        <Icon name='trash' size={ 20 } color='red' />
+                      </TouchableOpacity>
+                    </View>
+                  )) }
+                  <TouchableOpacity
+                    style={ styles.uploadBox }
+                    onPress={ handleImagePick }>
+                    <Icon name='plus' size={ 30 } color='#ccc' />
+                  </TouchableOpacity>
+                </View>
+
+                <Text style={ styles.label }>Alamat Kost:</Text>
+                <TextInput
+                  placeholder='Masukkan Alamat'
+                  value={ values.alamat }
+                  onChangeText={ handleChange('alamat') }
+                  onBlur={ handleBlur('alamat') }
+                  style={ [styles.input, styles.textArea] } // Add a style to make it look like a TextArea
+                  multiline={ true } // Allow multiple lines of text
+                  numberOfLines={ 4 } // Set the number of lines initially visible
+                />
+                { touched.alamat && errors.alamat && (
+                  <Text style={ styles.errorText }>{ errors.alamat }</Text>
+                ) }
+
+                <Text style={ styles.label }>Deskripsi Kost:</Text>
+                <TextInput
+                  placeholder='Masukkan Deskripsi'
+                  value={ values.deskripsi }
+                  onChangeText={ handleChange('deskripsi') }
+                  onBlur={ handleBlur('deskripsi') }
+                  style={ [styles.input, styles.textArea] } // Add a style to make it look like a TextArea
+                  multiline={ true } // Allow multiple lines of text
+                  numberOfLines={ 4 } // Set the number of lines initially visible
+                />
+                { touched.deskripsi && errors.deskripsi && (
+                  <Text style={ styles.errorText }>{ errors.deskripsi }</Text>
+                ) }
+
+                <Modal
+                  visible={ isModalVisible }
+                  transparent={ true }
+                  animationType='fade'>
+                  <View style={ styles.modalContainer }>
+                    <TouchableOpacity
+                      style={ styles.modalCloseButton }
+                      onPress={ () => setModalVisible(false) }>
+                      <Icon name='close' color='red' />
+                    </TouchableOpacity>
+                    <Image
+                      source={ { uri: modalImage?.path } }
+                      style={ styles.imageLargePreview }
+                    />
+                  </View>
+                </Modal>
+
+                <Modal
+                  visible={ isSuccessModalVisible }
+                  transparent={ true }
+                  animationType='fade'>
+                  <View style={ styles.successModalContainer }>
+                    <View style={ styles.successModalContent }>
+                      <Text style={ styles.successModalText }>
+                        Kost Update Successfully!
+                      </Text>
+                      <TouchableOpacity
+                        style={ styles.successModalButton }
+                        onPress={ () => setSuccessModalVisible(false) }>
+                        <Text style={ styles.successModalButtonText }>Close</Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                </Modal>
+
+                <TouchableOpacity
+                  style={ styles.submitButton }
+                  onPress={ handleSubmit }>
+                  <Text style={ styles.submitButtonText }>Simpan</Text>
+                </TouchableOpacity>
+              </>
+            );
+          } }
+        </Formik>
+
+        <Suspense fallback={ <Text>Loading</Text> }>
+          <Loading visible={ loading ?? false } onRequestClose={ () => !loading } />
+        </Suspense>
+      </ScrollView>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  input: {
-    height: 40,
-    borderColor: '#ddd',
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    marginBottom: 12,
-  },
-});
 
 export default KostEdit;

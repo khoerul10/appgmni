@@ -64,3 +64,15 @@ export const deleteKost = createAsyncThunk(
     }
   },
 );
+
+export const updateKost = createAsyncThunk(
+  'kost/updateKost',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.put(`/kost/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
