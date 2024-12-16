@@ -12,7 +12,6 @@ import { Colors } from 'utils/colors';
 import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
 import Header from 'components/Header';
-import Icon from 'react-native-vector-icons/Feather';
 import useHome from 'hooks-app/home/useHome';
 import Images from 'constant/Images';
 import { useSelector } from 'react-redux';
@@ -38,12 +37,8 @@ const HeaderCompont = () => {
             justifyContent: 'center',
             alignItems: 'flex-end', // Untuk memastikan ikon berada di kanan
             flex: 1, // Agar mengisi ruang yang tersedia di sisi kanan
-          } }>
-          <TouchableOpacity
-            onPress={ () => NavigationHelper.navigate(screenName.Favorit) }>
-            <Icon name='heart' size={ 20 } color='#888' style={ Styles.icon } />
-          </TouchableOpacity>
-        </View>
+          } }
+        />
       }
     />
   );

@@ -12,10 +12,10 @@ export const menuAdmin = [
   },
   {
     id: 2,
-    name: 'kategori',
+    name: 'Fasilitas',
     icon: 'box',
     onClick: () => {
-      NavigationHelper.navigate(screenName.TabAdmin); // Navigate
+      NavigationHelper.navigate(screenName.Fasilitas); // Navigate
     },
   },
   {

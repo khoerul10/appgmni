@@ -11,6 +11,15 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#fff',
   },
+  scrollContainer: {
+    flexGrow: 1,
+    padding: 16, // Menyesuaikan padding dengan `content`
+    backgroundColor: '#fff', // Konsisten dengan latar belakang lainnya
+  },
+  label: {
+    marginBottom: 5,
+    fontWeight: 'bold',
+  },
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
@@ -20,6 +29,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     backgroundColor: '#f9f9f9',
   },
+  textArea: {
+    height: 100, // Adjust height based on your design
+    padding: 10,
+    borderColor: 'gray',
+    borderWidth: 1,
+    borderRadius: 5,
+    textAlignVertical: 'top', // Ensure the text aligns at the top
+  },
+
   imageContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -108,6 +126,7 @@ const styles = StyleSheet.create({
   submitButton: {
     backgroundColor: '#007bff',
     padding: 15,
+    marginBottom: 50,
     borderRadius: 8,
     alignItems: 'center',
   },
@@ -115,6 +134,10 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  errorText: {
+    color: 'red',
+    marginBottom: 20,
   },
 });
 

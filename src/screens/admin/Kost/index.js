@@ -13,6 +13,7 @@ import {
   ScrollView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { Colors } from 'utils/colors';
 
 const Kost = () => {
   const { data } = useKost();
@@ -38,9 +39,7 @@ const Kost = () => {
   };
 
   const handleDelete = kost_id => {
-    const filteredData = filter.filter(item => item.kost_id !== kost_id);
-    setFilter(filteredData);
-    alert(`Deleted Kost ID: ${kost_id}`);
+    alert(`Edit Kost ID: ${kost_id}`);
   };
 
   const filteredData = data.filter(item =>
@@ -48,31 +47,46 @@ const Kost = () => {
   );
 
   const renderItem = ({ item }) => (
-    <TouchableOpacity
-      style={ styles.row }
-      onPress={ () => handleView(item.kost_id) } // Pindahkan onPress ke sini
-      activeOpacity={ 0.8 }>
+    <View style={ styles.row }>
       <View style={ styles.actionCell }>
-        <Icon name='edit' size={ 20 } color='red' />
-        <Icon name='delete' size={ 20 } color='red' />
+        <TouchableOpacity
+          onPress={ () => handleView(item.kost_id) } // Pindahkan onPress ke sini
+          activeOpacity={ 0.8 }>
+          <Icon name='remove-red-eye' size={ 20 } color={ Colors.blue } />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={ () => handleEdit(item.kost_id) } // Pindahkan onPress ke sini
+          activeOpacity={ 0.8 }>
+          <Icon name='edit' size={ 20 } color={ Colors.schoolBusYellow } />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={ () => handleDelete(item.kost_id) } // Pindahkan onPress ke sini
+          activeOpacity={ 0.8 }>
+          <Icon name='delete' size={ 20 } color={ Colors.red } />
+        </TouchableOpacity>
       </View>
       <Text style={ styles.cell }>{ item.nama_kost }</Text>
       <Text style={ styles.cell }>{ item.harga }</Text>
       <Text style={ styles.cell }>{ item.alamat }</Text>
       <Text style={ styles.cell }>{ item.status }</Text>
-    </TouchableOpacity>
+    </View>
   );
 
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
-      <Header.Basic title='Kost' />
+      <Header.Basic
+        title='Kost'
+        size={ 36 }
+        child={
+          <TouchableOpacity
+            activeOpacity={ 0.8 }
+            onPress={ handleAdd }
+            style={ styles.addButton }>
+            <Icon name='add' size={ 20 } color={ Colors.blue } />
+          </TouchableOpacity>
+        }
+      />
       <View style={ styles.container }>
-        <TouchableOpacity activeOpacity={ 0.8 } onPress={ handleAdd }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='blue' />
-            Tambah Kost
-          </Text>
-        </TouchableOpacity>
         <TextInput
           style={ styles.searchBar }
           placeholder='Cari Kost...'
@@ -111,6 +125,12 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: '#f9f9f9',
   },
+  addButton: {
+    backgroundColor: Colors.white,
+    padding: 5,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
   searchBar: {
     height: 40,
     borderColor: '#ddd',
@@ -138,6 +158,10 @@ const styles = StyleSheet.create({
   cell: {
     flex: 4, // Sama dengan rowHeader
     width: 200, // Sama dengan rowHeader
+    height: '100%',
+    textAlign: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
     fontWeight: 'normal', // Opsional, jika ingin menyesuaikan fontWeight
     paddingHorizontal: 10, // Sama dengan rowHeader
     borderLeftWidth: 1,

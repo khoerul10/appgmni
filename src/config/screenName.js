@@ -15,4 +15,6 @@ export default {
   KostEdit: 'kostEdit',
   KostAdd: 'kostAdd',
   TabAdmin: 'tabAdmin',
+  // kategori : admin
+  Fasilitas: 'fasilitas',
 };

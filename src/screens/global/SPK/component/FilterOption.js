@@ -4,7 +4,7 @@ import { Text, TouchableOpacity } from 'react-native';
 const FilterOption = ({ title, options, selectedOption, onOptionChange }) => {
   return (
     <>
-      <Text style={ { marginBottom: 5 } }>{ title }</Text>
+      <Text style={ { marginBottom: 5, fontWeight: 'bold' } }>{ title } :</Text>
       { options.map(item => (
         <TouchableOpacity
           key={ item.id }

@@ -13,6 +13,7 @@ import Empty from './Empty';
 import Search from './Search';
 import ModalImage from './ModalImage';
 import NotFound from './NotFound';
+import CheckBoxFilter from './CheckBox/Filter';
 
 export {
   Button,
@@ -30,4 +31,5 @@ export {
   Search,
   ModalImage,
   NotFound,
+  CheckBoxFilter,
 };

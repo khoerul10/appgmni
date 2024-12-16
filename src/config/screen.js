@@ -15,6 +15,7 @@ import Kost from 'screens/admin/Kost';
 import KostEdit from 'screens/admin/Kost/KostEdit';
 import KostAdd from 'screens/admin/Kost/KostAdd';
 import TabAdmin from 'components/BottomTab/TabAdmin';
+import Fasilitas from 'screens/admin/category/Fasilitas';
 
 const screenList = (name, component, options = {}) => ({
   name,
@@ -37,6 +38,7 @@ const screenRouters = [
   screenList(screenName.KostEdit, KostEdit),
   screenList(screenName.KostAdd, KostAdd),
   screenList(screenName.TabAdmin, TabAdmin),
+  screenList(screenName.Fasilitas, Fasilitas),
 ];
 
 export default screenRouters;

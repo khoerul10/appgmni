@@ -10,6 +10,8 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { Colors } from 'utils/colors';
 
 const DetailKost = ({ route }) => {
   const id = route.params;
@@ -42,7 +44,15 @@ const DetailKost = ({ route }) => {
 
   return (
     <>
-      <Header.Basic title='Detail Kost' size={ 24 } />
+      <Header.Basic
+        title='Detail Kost'
+        size={ 24 }
+        child={
+          <TouchableOpacity activeOpacity={ 0.8 } onPress={ handleAddFavorit }>
+            <Icon name='favorite' size={ 20 } color={ Colors.white } />
+          </TouchableOpacity>
+        }
+      />
       <ScrollView style={ styles.container }>
         { /* Gambar Kost */ }
         <PhotoSlider photos={ fotoArray } thumb={ data?.thumb_image } />
@@ -80,17 +90,7 @@ const DetailKost = ({ route }) => {
 
         { /* Keamanan */ }
         <Text style={ styles.sectionTitle }>Keamanan</Text>
-        <Text style={ styles.location }>✓ { data?.keamananDetail?.keamanan }</Text>
-
-        { /* Tombol */ }
-        <View style={ styles.buttonContainer }>
-          <TouchableOpacity style={ styles.button } onPress={ handleAddFavorit }>
-            <Text style={ styles.buttonText }>Tandai</Text>
-          </TouchableOpacity>
-          { /* <TouchableOpacity style={[styles.button, styles.secondaryButton]}>
-          <Text style={styles.buttonText}>Booking Sekarang</Text>
-        </TouchableOpacity> */ }
-        </View>
+        <Text style={ styles.keamanan }>✓ { data?.keamananDetail?.keamanan }</Text>
       </ScrollView>
     </>
   );
@@ -137,6 +137,11 @@ const styles = StyleSheet.create({
   location: {
     marginHorizontal: 16,
     marginBottom: 8,
+    fontSize: 14,
+  },
+  keamanan: {
+    marginHorizontal: 16,
+    marginBottom: 120,
     fontSize: 14,
   },
   buttonContainer: {

@@ -35,6 +35,7 @@ const Styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    height: 40,
   },
   wrapperIcon: {
     width: '100%',
@@ -47,10 +48,12 @@ const Styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 15,
+    marginRight: 10,
   },
   titleText: {
     flexShrink: 1, // Memastikan teks tidak meluap jika terlalu panjang
+    fontSize: 16,
+    textTransform: 'uppercase',
   },
   inputContainer: {
     flexDirection: 'row',

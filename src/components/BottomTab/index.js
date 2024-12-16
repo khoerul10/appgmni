@@ -8,6 +8,7 @@ import Settings from 'screens/global/Settings';
 import { Colors } from 'utils/colors';
 import Icon from 'react-native-vector-icons/Feather';
 import { Animated, TouchableOpacity } from 'react-native';
+import Favorit from 'screens/global/favorit';
 // import {useSelector} from 'react-redux';
 // import Menu from 'screens/admin/Menu';
 
@@ -15,8 +16,9 @@ const BottomTab = createBottomTabNavigator();
 const bottomTabScreenOptions = { unmountOnBlur: true };
 
 const bottomTabScreens = [
-  { name: 'Search', component: Search, icon: 'search' },
   { name: 'Home', component: Home, icon: 'home' },
+  { name: 'Search', component: Search, icon: 'search' },
+  { name: 'Minat Saya', component: Favorit, icon: 'heart' },
   { name: 'Settings', component: Settings, icon: 'settings' },
   // tambahak menu jika user.role adalah admin
 ];

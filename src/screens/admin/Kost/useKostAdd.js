@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { createKost } from 'redux-app/kost/kostApi';
+import {
+  getFasilitas,
+  getJarak,
+  getKeamanan,
+  getLuasKamar,
+} from 'redux-app/kriteria/kriteriaApi';
 
 const useKostAdd = () => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({
-    nama_kost: '',
-    harga: '',
-  });
   const [images, setImages] = useState([]); // State for multiple images
   const [isModalVisible, setModalVisible] = useState(false); // Modal for image preview
   const [modalImage, setModalImage] = useState(null); // Image for modal preview
@@ -17,21 +19,16 @@ const useKostAdd = () => {
   const [itemId, setItemId] = useState('');
   const [loading, setLoading] = useState(false); // Loading state
 
-  const validateForm = () => {
-    const requiredFields = ['nama_kost', 'harga'];
-    for (const field of requiredFields) {
-      if (!form[field]) {
-        Alert.alert('Validation Error', `${field} is required.`);
-        return false;
-      }
-    }
+  const { keamanan, fasilitas, jarak, luasKamar } = useSelector(
+    state => state.kriteria,
+  );
 
-    if (images.length === 0) {
-      Alert.alert('Validation Error', 'wajib menyertakan gambar');
-      return false;
-    }
-    return true;
-  };
+  useEffect(() => {
+    dispatch(getKeamanan());
+    dispatch(getFasilitas());
+    dispatch(getJarak());
+    dispatch(getLuasKamar());
+  }, [dispatch]);
 
   const handleImagePick = () => {
     ImagePicker.openPicker({
@@ -53,42 +50,54 @@ const useKostAdd = () => {
     setImages(updatedImages);
   };
 
-  const handleSubmit = () => {
-    if (validateForm()) {
-      setLoading(true); // Start loading
+  const handleSubmit = values => {
+    setLoading(true); // Start loading
 
-      const formData = new FormData();
-      formData.append('nama_kost', form.nama_kost);
-      formData.append('harga', form.harga.toString()); // Ensure harga is a string
+    const formData = new FormData();
+    formData.append('nama_kost', values.namaKost);
+    formData.append('harga', values.harga.toString()); // Ensure harga is a string
+    formData.append('deskripsi', values.deskripsi);
+    formData.append('alamat', values.alamat);
+    formData.append('fasilitas_id', values.fasilitas.toString());
+    formData.append('jarak_id', values.jarak.toString());
+    formData.append('keamanan_id', values.keamanan.toString());
+    formData.append('luas_id', values.luasKamar.toString());
 
-      images.forEach(image => {
-        formData.append('photos', {
-          uri: image.path,
-          type: image.mime,
-          name: image.filename || 'photo.jpg',
-        });
+    images.forEach(image => {
+      formData.append('photos', {
+        uri: image.path,
+        type: image.mime,
+        name: image.filename || 'photo.jpg',
       });
+    });
 
-      dispatch(createKost(formData))
-        .then(result => {
-          setLoading(false); // Stop loading
-          if (result.meta.requestStatus === 'fulfilled') {
-            const kostId = result.payload.data.kost_id; // Get kost_id from response
-            setSuccessModalVisible(true); // Show success modal
-            setItemId(kostId);
-            setForm({ nama_kost: '', harga: '' });
-            setImages([]); // Clear the images array
-          }
-        })
-        .catch(() => {
-          setLoading(false); // Stop loading in case of error
-        });
-    }
+    dispatch(createKost(formData))
+      .then(result => {
+        setLoading(false); // Stop loading
+        if (result.meta.requestStatus === 'fulfilled') {
+          const kostId = result.payload.data.kost_id; // Get kost_id from response
+          setSuccessModalVisible(true); // Show success modal
+          setItemId(kostId);
+          setImages([]); // Clear the images array
+        }
+      })
+      .catch(() => {
+        setLoading(false); // Stop loading in case of error
+        Alert.alert('Error', 'Gagal menambahkan kost');
+      });
+  };
+
+  const mapOptions = (data, labelKey = 'label', idKey = 'id') => {
+    if (!Array.isArray(data)) {
+      return [];
+    } // Pastikan data adalah array
+    return data.map(item => ({
+      id: item[idKey],
+      label: item[labelKey],
+    }));
   };
 
   return {
-    form,
-    setForm,
     images,
     handleImagePick,
     handleDeleteImage,
@@ -96,10 +105,16 @@ const useKostAdd = () => {
     isModalVisible,
     setModalVisible,
     modalImage,
+    setModalImage,
     isSuccessModalVisible,
     setSuccessModalVisible,
     itemId,
     loading,
+    mapOptions,
+    keamanan,
+    fasilitas,
+    jarak,
+    luasKamar,
   };
 };
 

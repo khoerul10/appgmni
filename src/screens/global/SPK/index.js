@@ -82,7 +82,10 @@ const Spk = () => {
 
               <FilterOption
                 title='Jarak'
-                options={ mapOptions(jarak, 'jarak', 'id_jarak') }
+                options={ jarak.map(item => ({
+                  id: item.id_jarak,
+                  label: `${item.jarak} ${item.satuan}`,
+                })) }
                 selectedOption={ values.jarak }
                 onOptionChange={ value => setFieldValue('jarak', value) }
               />
@@ -115,7 +118,10 @@ const Spk = () => {
 
               <FilterOption
                 title='Luas Kamar'
-                options={ mapOptions(luasKamar, 'luas', 'id_luas') }
+                options={ luasKamar.map(item => ({
+                  id: item.id_luas,
+                  label: `${item.panjang}m x ${item.lebar}m = ${item.luas} m²`,
+                })) }
                 selectedOption={ values.luasKamar }
                 onOptionChange={ value => setFieldValue('luasKamar', value) }
               />

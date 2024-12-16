@@ -25,15 +25,15 @@ const useSetting = () => {
       },
       isAdmin: true,
     },
-    {
-      id: 3,
-      name: 'Change Password',
-      icon: 'user-edit',
-      onClick: () => {
-        NavigationHelper.navigate(screenName.RESET_PASSWORD);
-      },
-      isAdmin: false,
-    },
+    // {
+    //   id: 3,
+    //   name: 'Change Password',
+    //   icon: 'user-edit',
+    //   onClick: () => {
+    //     NavigationHelper.navigate(screenName.RESET_PASSWORD);
+    //   },
+    //   isAdmin: false,
+    // },
     {
       id: 4,
       name: 'Logout',

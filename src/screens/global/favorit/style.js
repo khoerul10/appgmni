@@ -56,6 +56,14 @@ const Styles = StyleSheet.create({
     fontSize: 16,
     color: '#555',
   },
+  deleteIcon: {
+    position: 'absolute',
+    top: 1, // Sesuaikan jarak dari atas
+    right: 1, // Sesuaikan jarak dari kanan
+    backgroundColor: 'rgba(255,255,255,0.8)', // Opsional: Tambahkan latar belakang agar terlihat jelas
+    borderRadius: 12, // Sesuaikan untuk membuat bentuk ikon lebih menarik
+    padding: 5, // Opsional: Tambahkan padding untuk ukuran ikon
+  },
 });
 
 export default Styles;
