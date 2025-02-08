@@ -19,6 +19,7 @@ import Fasilitas from 'screens/admin/category/Fasilitas';
 import Keamanan from 'screens/admin/category/Keamanan';
 import Jarak from 'screens/admin/category/Jarak';
 import LuasKamar from 'screens/admin/category/LuasKamar';
+import Harga from 'screens/admin/category/Harga';
 
 const screenList = (name, component, options = {}) => ({
   name,
@@ -46,6 +47,7 @@ const screenRouters = [
   screenList(screenName.Keamanan, Keamanan),
   screenList(screenName.Jarak, Jarak),
   screenList(screenName.Luas, LuasKamar),
+  screenList(screenName.Harga, Harga),
 ];
 
 export default screenRouters;

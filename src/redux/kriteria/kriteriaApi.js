@@ -14,6 +14,42 @@ export const getHarga = createAsyncThunk(
   },
 );
 
+export const addHarga = createAsyncThunk(
+  'kriteria/addHarga',
+  async(data, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.post('/kriteria/harga', data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const editHarga = createAsyncThunk(
+  'kriteria/editHarga',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.put(`/kriteria/harga/${id}`, data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const deleteHarga = createAsyncThunk(
+  'kriteria/deleteHarga',
+  async(id, { rejectWithValue }) => {
+    try {
+      await axiosInterface.delete(`/kriteria/harga/${id}`);
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
 export const getFasilitas = createAsyncThunk(
   'kriteria/getFasilitas',
   async(_, { rejectWithValue }) => {

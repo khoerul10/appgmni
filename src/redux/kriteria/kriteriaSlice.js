@@ -14,6 +14,9 @@ import {
   addLuasKamar,
   editLuasKamar,
   deleteLuasKamar,
+  addHarga,
+  editHarga,
+  deleteHarga,
 } from './kriteriaApi';
 
 const initialState = {
@@ -43,6 +46,20 @@ const kriteriaSlice = createSlice({
       .addCase(getHarga.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(addHarga.fulfilled, (state, action) => {
+        state.harga.push(action.payload.data);
+      })
+      .addCase(editHarga.fulfilled, (state, action) => {
+        const index = state.harga.findIndex(
+          item => item.id === action.payload.data.id,
+        );
+        if (index !== -1) {
+          state.harga[index] = action.payload.data;
+        }
+      })
+      .addCase(deleteHarga.fulfilled, (state, action) => {
+        state.harga = state.harga.filter(item => item.id !== action.payload);
       });
 
     // Handle Fasilitas

@@ -31,7 +31,7 @@ export const menuAdmin = [
     name: 'Harga',
     icon: 'coins',
     onClick: () => {
-      NavigationHelper.navigate(screenName.Keamanan); // Navigate
+      NavigationHelper.navigate(screenName.Harga); // Navigate
     },
   },
   {
