@@ -20,4 +20,5 @@ export default {
   Keamanan: 'keamanan',
   Harga: 'harga',
   Jarak: 'jarak',
+  Luas: 'luas',
 };

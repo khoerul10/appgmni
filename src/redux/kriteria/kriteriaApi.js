@@ -86,6 +86,45 @@ export const getLuasKamar = createAsyncThunk(
   },
 );
 
+export const addLuasKamar = createAsyncThunk(
+  'kriteria/addLuasKamar',
+  async(data, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.post('/kriteria/luaskamar', data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const editLuasKamar = createAsyncThunk(
+  'kriteria/editLuasKamar',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.put(
+        `/kriteria/luaskamar/${id}`,
+        data,
+      );
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const deleteLuasKamar = createAsyncThunk(
+  'kriteria/deleteLuasKamar',
+  async(id, { rejectWithValue }) => {
+    try {
+      await axiosInterface.delete(`/kriteria/luaskamar/${id}`);
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
 export const getKeamanan = createAsyncThunk(
   'kriteria/getKeamanan',
   async(_, { rejectWithValue }) => {

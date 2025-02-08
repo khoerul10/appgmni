@@ -18,6 +18,7 @@ import TabAdmin from 'components/BottomTab/TabAdmin';
 import Fasilitas from 'screens/admin/category/Fasilitas';
 import Keamanan from 'screens/admin/category/Keamanan';
 import Jarak from 'screens/admin/category/Jarak';
+import LuasKamar from 'screens/admin/category/LuasKamar';
 
 const screenList = (name, component, options = {}) => ({
   name,
@@ -44,6 +45,7 @@ const screenRouters = [
   screenList(screenName.Fasilitas, Fasilitas),
   screenList(screenName.Keamanan, Keamanan),
   screenList(screenName.Jarak, Jarak),
+  screenList(screenName.Luas, LuasKamar),
 ];
 
 export default screenRouters;

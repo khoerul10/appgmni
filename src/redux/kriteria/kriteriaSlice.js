@@ -11,6 +11,9 @@ import {
   addJarak,
   editJarak,
   deleteJarak,
+  addLuasKamar,
+  editLuasKamar,
+  deleteLuasKamar,
 } from './kriteriaApi';
 
 const initialState = {
@@ -96,6 +99,22 @@ const kriteriaSlice = createSlice({
       .addCase(getLuasKamar.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(addLuasKamar.fulfilled, (state, action) => {
+        state.luasKamar.push(action.payload.data);
+      })
+      .addCase(editLuasKamar.fulfilled, (state, action) => {
+        const index = state.luasKamar.findIndex(
+          item => item.id === action.payload.data.id,
+        );
+        if (index !== -1) {
+          state.luasKamar[index] = action.payload.data;
+        }
+      })
+      .addCase(deleteLuasKamar.fulfilled, (state, action) => {
+        state.luasKamar = state.luasKamar.filter(
+          item => item.id !== action.payload,
+        );
       });
 
     // Handle Keamanan
