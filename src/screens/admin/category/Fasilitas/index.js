@@ -1,151 +1,149 @@
-import { Header } from 'components/index';
-import useFasilitas from 'hooks-app/kategori/fasilitas/useFasilitas';
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  Modal,
+  TextInput,
+} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { Colors } from 'utils/colors';
+import { Header } from 'components/index';
+import styles from './style';
+import useFasilitas from './useFasilitas';
 
 const Fasilitas = () => {
-  const { data, refetch } = useFasilitas();
-
-  const handleAdd = () => {
-    // tambah fasilitas
-  };
-
-  const handleEdit = id => {
-    alert(`Edit Fasilitas ID: ${id}`);
-  };
-
-  const handleDelete = async id => {
-    try {
-      // Lakukan permintaan API untuk menghapus data (simulasi)
-      await deleteFasilitas(id); // Pastikan fungsi deleteFasilitas ada
-      alert(`Deleted Fasilitas ID: ${id}`);
-      refetch(); // Perbarui data setelah penghapusan
-    } catch (error) {
-      alert('Gagal menghapus data.');
-    }
-  };
-
-  const renderItem = ({ item }) => (
-    <View style={ styles.row }>
-      <View style={ styles.actionCell }>
-        <TouchableOpacity onPress={ () => handleEdit(item.id_fasilitas) }>
-          <Icon name='edit' size={ 20 } color='blue' style={ styles.iconButton } />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={ () => handleDelete(item.id_fasilitas) }>
-          <Icon name='delete' size={ 20 } color='red' style={ styles.iconButton } />
-        </TouchableOpacity>
-      </View>
-      <Text style={ styles.cell }>{ item.fasilitas.join(', ') }</Text>
-      <Text style={ styles.cell }>{ item.bobot }</Text>
-    </View>
-  );
+  const {
+    fasilitasData,
+    loading,
+    modalVisible,
+    setModalVisible,
+    fasilitas,
+    inputFasilitas,
+    setInputFasilitas,
+    bobot,
+    setBobot,
+    editingItem,
+    handleSave,
+    handleDelete,
+    openEditModal,
+    handleRefresh,
+    handleAddFasilitas,
+    handleRemoveFasilitas,
+    resetForm,
+  } = useFasilitas();
 
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
       <Header.Basic title='Fasilitas' />
       <View style={ styles.container }>
         <TouchableOpacity
-          activeOpacity={ 0.8 }
-          onPress={ handleAdd }
+          onPress={ () => {
+            resetForm();
+            setModalVisible(true);
+          } }
           style={ styles.addButton }>
           <Text style={ styles.addText }>
             <Icon name='add' size={ 20 } color='white' /> Tambah Fasilitas
           </Text>
         </TouchableOpacity>
-        <View>
-          <View style={ styles.tabelHeader }>
-            <Text style={ styles.actionHeader }>Actions</Text>
-            <Text style={ styles.rowHeader }>Fasilitas</Text>
-            <Text style={ styles.rowHeader }>Bobot</Text>
-          </View>
-          { data.length === 0 ? (
-            <Text style={ styles.noDataText }>
-              Tidak ada Fasilitas ditemukan.
-            </Text>
-          ) : (
-            <FlatList
-              data={ data }
-              keyExtractor={ item => item.id_fasilitas.toString() }
-              renderItem={ renderItem }
-              style={ { maxHeight: '80%' } }
-            />
+
+        <FlatList
+          data={ fasilitasData }
+          keyExtractor={ item => item.id_fasilitas.toString() }
+          refreshing={ loading }
+          onRefresh={ handleRefresh }
+          renderItem={ ({ item }) => (
+            <View style={ styles.row }>
+              <View style={ styles.actionCell }>
+                <TouchableOpacity onPress={ () => openEditModal(item) }>
+                  <Icon
+                    name='edit'
+                    size={ 20 }
+                    color='blue'
+                    style={ styles.iconButton }
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={ () => handleDelete(item.id_fasilitas) }>
+                  <Icon
+                    name='delete'
+                    size={ 20 }
+                    color='red'
+                    style={ styles.iconButton }
+                  />
+                </TouchableOpacity>
+              </View>
+              <Text style={ styles.cell }>
+                { Array.isArray(item.fasilitas)
+                  ? item.fasilitas.join(', ')
+                  : JSON.stringify(item.fasilitas) }
+              </Text>
+              <Text style={ styles.cell }>{ item.bobot }</Text>
+            </View>
           ) }
-        </View>
+        />
       </View>
+
+      { /* Modal for Adding/Editing */ }
+      <Modal visible={ modalVisible } animationType='slide' transparent>
+        <View style={ styles.modalContainer }>
+          <View style={ styles.modalContent }>
+            <Text style={ styles.modalTitle }>
+              { editingItem ? 'Edit Fasilitas' : 'Tambah Fasilitas' }
+            </Text>
+
+            <View style={ styles.inputRow }>
+              <TextInput
+                placeholder='Tambahkan fasilitas'
+                value={ inputFasilitas }
+                onChangeText={ setInputFasilitas }
+                style={ styles.inputFlex }
+              />
+              <TouchableOpacity
+                onPress={ handleAddFasilitas }
+                style={ styles.addFasilitasButton }>
+                <Icon name='add-circle' size={ 28 } color='green' />
+              </TouchableOpacity>
+            </View>
+
+            { /* Menampilkan daftar fasilitas */ }
+            <View style={ styles.fasilitasList }>
+              { fasilitas.map((item, index) => (
+                <View key={ index } style={ styles.fasilitasItem }>
+                  <Text style={ styles.fasilitasText }>{ item }</Text>
+                  <TouchableOpacity
+                    onPress={ () => handleRemoveFasilitas(index) }
+                    style={ styles.fasilitasRemoveButton }>
+                    <Icon name='close' size={ 16 } color='red' />
+                  </TouchableOpacity>
+                </View>
+              )) }
+            </View>
+
+            <TextInput
+              placeholder='Bobot'
+              value={ bobot }
+              onChangeText={ setBobot }
+              keyboardType='numeric'
+              style={ styles.input }
+            />
+
+            <View style={ styles.modalActions }>
+              <TouchableOpacity
+                onPress={ () => setModalVisible(false) }
+                style={ styles.cancelButton }>
+                <Text style={ styles.buttonText }>Batal</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ handleSave } style={ styles.saveButton }>
+                <Text style={ styles.buttonText }>Simpan</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    padding: 16,
-    backgroundColor: '#f9f9f9',
-  },
-  addButton: {
-    backgroundColor: Colors.blue,
-    padding: 10,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  addText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  tabelHeader: {
-    flexDirection: 'row',
-    paddingVertical: 12,
-    backgroundColor: '#e0e0e0',
-    borderBottomWidth: 2,
-    borderBottomColor: '#bbb',
-  },
-  row: {
-    flexDirection: 'row',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ddd',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-  },
-  cell: {
-    flex: 4,
-    paddingHorizontal: 10,
-    fontSize: 14,
-    color: '#444',
-  },
-  rowHeader: {
-    flex: 4,
-    paddingHorizontal: 10,
-    fontWeight: 'bold',
-    fontSize: 16,
-    color: '#444',
-  },
-  actionHeader: {
-    flex: 2,
-    paddingHorizontal: 10,
-    fontWeight: 'bold',
-    fontSize: 16,
-    color: '#444',
-  },
-  actionCell: {
-    flex: 2,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  iconButton: {
-    marginHorizontal: 4,
-    padding: 6,
-    borderRadius: 4,
-  },
-  noDataText: {
-    textAlign: 'center',
-    fontSize: 16,
-    color: '#888',
-    paddingVertical: 20,
-  },
-});
 
 export default Fasilitas;

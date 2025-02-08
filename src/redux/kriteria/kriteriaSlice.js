@@ -17,6 +17,9 @@ import {
   addHarga,
   editHarga,
   deleteHarga,
+  addFasilitas,
+  editFasilitas,
+  deleteFasilitas,
 } from './kriteriaApi';
 
 const initialState = {
@@ -74,6 +77,22 @@ const kriteriaSlice = createSlice({
       .addCase(getFasilitas.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(addFasilitas.fulfilled, (state, action) => {
+        state.fasilitas.push(action.payload.data);
+      })
+      .addCase(editFasilitas.fulfilled, (state, action) => {
+        const index = state.fasilitas.findIndex(
+          item => item.id === action.payload.data.id,
+        );
+        if (index !== -1) {
+          state.fasilitas[index] = action.payload.data;
+        }
+      })
+      .addCase(deleteFasilitas.fulfilled, (state, action) => {
+        state.fasilitas = state.fasilitas.filter(
+          item => item.id !== action.payload,
+        );
       });
 
     // Handle Jarak

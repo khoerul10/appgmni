@@ -62,6 +62,95 @@ export const getFasilitas = createAsyncThunk(
   },
 );
 
+export const addFasilitas = createAsyncThunk(
+  'kriteria/addFasilitas',
+  async(data, { rejectWithValue }) => {
+    try {
+      const formData = new FormData();
+      formData.append('fasilitas', JSON.stringify(data.fasilitas));
+      formData.append('bobot', data.bobot.toString());
+
+      const response = await axiosInterface.post(
+        '/kriteria/fasilitas',
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        },
+      );
+
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+// export const addFasilitas = createAsyncThunk(
+//   'kriteria/addFasilitas',
+//   async (data, {rejectWithValue}) => {
+//     try {
+//       const response = await axiosInterface.post('/kriteria/fasilitas', data);
+//       return response.data;
+//     } catch (err) {
+//       return rejectWithValue(err.response?.data || err.message);
+//     }
+//   },
+// );
+
+export const editFasilitas = createAsyncThunk(
+  'kriteria/editFasilitas',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const formData = new FormData();
+      formData.append('fasilitas', JSON.stringify(data.fasilitas)); // Konversi array ke JSON string
+      formData.append('bobot', data.bobot.toString()); // Pastikan bobot adalah string
+
+      const response = await axiosInterface.put(
+        `/kriteria/fasilitas/${id}`,
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        },
+      );
+
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+// export const editFasilitas = createAsyncThunk(
+//   'kriteria/editFasilitas',
+//   async ({id, data}, {rejectWithValue}) => {
+//     try {
+//       const response = await axiosInterface.put(
+//         `/kriteria/fasilitas/${id}`,
+//         data,
+//       );
+//       return response.data;
+//     } catch (err) {
+//       return rejectWithValue(err.response?.data || err.message);
+//     }
+//   },
+// );
+
+export const deleteFasilitas = createAsyncThunk(
+  'kriteria/deleteFasilitas',
+  async(id, { rejectWithValue }) => {
+    try {
+      await axiosInterface.delete(`/kriteria/fasilitas/${id}`);
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
 export const getJarak = createAsyncThunk(
   'kriteria/getJarak',
   async(_, { rejectWithValue }) => {
