@@ -26,7 +26,10 @@ const DetailKost = ({ route }) => {
 
   const fasilitasArray = (() => {
     try {
-      return JSON.parse(data.fasilitasDetail?.fasilitas || '[]');
+      if (Array.isArray(data?.fasilitasDetail?.fasilitas)) {
+        return data.fasilitasDetail.fasilitas;
+      }
+      return JSON.parse(data?.fasilitasDetail?.fasilitas || '[]');
     } catch (error) {
       console.error('Error parsing fasilitas:', error.message);
       return [];
@@ -35,9 +38,12 @@ const DetailKost = ({ route }) => {
 
   const fotoArray = (() => {
     try {
-      return JSON.parse(data.photos || '[]');
+      if (Array.isArray(data?.photos)) {
+        return data.photos;
+      }
+      return JSON.parse(data?.photos || '[]');
     } catch (error) {
-      console.error('Error parsing fasilitas:', error.message);
+      console.error('Error parsing photos:', error.message);
       return [];
     }
   })();

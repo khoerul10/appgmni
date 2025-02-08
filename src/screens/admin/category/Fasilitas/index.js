@@ -37,7 +37,7 @@ const Fasilitas = () => {
           <Icon name='delete' size={ 20 } color='red' style={ styles.iconButton } />
         </TouchableOpacity>
       </View>
-      <Text style={ styles.cell }>{ JSON.parse(item.fasilitas).join(' , ') }</Text>
+      <Text style={ styles.cell }>{ item.fasilitas.join(', ') }</Text>
       <Text style={ styles.cell }>{ item.bobot }</Text>
     </View>
   );

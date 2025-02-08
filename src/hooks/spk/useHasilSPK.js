@@ -11,11 +11,11 @@ const useHasilSPK = ({ filter = {} }) => {
 
   const params = useMemo(
     () => ({
-      harga_id: filter.harga || null,
-      id_keamanan: filter.keamanan || null,
-      id_fasilitas: filter.fasilitas || null,
-      id_jarak: filter.jarak || null,
-      id_luas: filter.luas || null,
+      harga: filter.Harga || 0,
+      keamanan: filter.Keamanan || 0,
+      fasilitas: filter.Fasilitas || 0,
+      jarak: filter.Jarak || 0,
+      luas: filter.Luas || 0,
     }),
     [filter],
   );
