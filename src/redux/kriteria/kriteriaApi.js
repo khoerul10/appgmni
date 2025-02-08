@@ -38,6 +38,42 @@ export const getJarak = createAsyncThunk(
   },
 );
 
+export const addJarak = createAsyncThunk(
+  'kriteria/addJarak',
+  async(data, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.post('/kriteria/jarak', data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const editJarak = createAsyncThunk(
+  'kriteria/editJarak',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.put(`/kriteria/jarak/${id}`, data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const deleteJarak = createAsyncThunk(
+  'kriteria/deleteJarak',
+  async(id, { rejectWithValue }) => {
+    try {
+      await axiosInterface.delete(`/kriteria/jarak/${id}`);
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
 export const getLuasKamar = createAsyncThunk(
   'kriteria/getLuasKamar',
   async(_, { rejectWithValue }) => {

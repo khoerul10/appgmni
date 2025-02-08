@@ -8,6 +8,9 @@ import {
   addKeamanan,
   editKeamanan,
   deleteKeamanan,
+  addJarak,
+  editJarak,
+  deleteJarak,
 } from './kriteriaApi';
 
 const initialState = {
@@ -65,6 +68,20 @@ const kriteriaSlice = createSlice({
       .addCase(getJarak.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(addJarak.fulfilled, (state, action) => {
+        state.jarak.push(action.payload.data);
+      })
+      .addCase(editJarak.fulfilled, (state, action) => {
+        const index = state.jarak.findIndex(
+          item => item.id === action.payload.data.id,
+        );
+        if (index !== -1) {
+          state.jarak[index] = action.payload.data;
+        }
+      })
+      .addCase(deleteJarak.fulfilled, (state, action) => {
+        state.jarak = state.jarak.filter(item => item.id !== action.payload);
       });
 
     // Handle Luas Kamar

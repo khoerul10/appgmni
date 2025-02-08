@@ -39,15 +39,15 @@ export const menuAdmin = [
     name: 'Jarak',
     icon: 'route',
     onClick: () => {
-      NavigationHelper.navigate(screenName.Kost); // Navigate
+      NavigationHelper.navigate(screenName.Jarak); // Navigate
     },
   },
   {
     id: 6,
-    name: 'laporan',
+    name: 'Luas Kamar',
     icon: 'border-style',
     onClick: () => {
-      NavigationHelper.navigate(screenName.Kost); // Navigate
+      NavigationHelper.navigate(screenName.Luas); // Navigate
     },
   },
 ];
