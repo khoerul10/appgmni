@@ -17,4 +17,7 @@ export default {
   TabAdmin: 'tabAdmin',
   // kategori : admin
   Fasilitas: 'fasilitas',
+  Keamanan: 'keamanan',
+  Harga: 'harga',
+  Jarak: 'jarak',
 };

@@ -5,6 +5,9 @@ import {
   getLuasKamar,
   getKeamanan,
   getHarga,
+  addKeamanan,
+  editKeamanan,
+  deleteKeamanan,
 } from './kriteriaApi';
 
 const initialState = {
@@ -90,6 +93,22 @@ const kriteriaSlice = createSlice({
       .addCase(getKeamanan.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+      })
+      .addCase(addKeamanan.fulfilled, (state, action) => {
+        state.keamanan.push(action.payload.data);
+      })
+      .addCase(editKeamanan.fulfilled, (state, action) => {
+        const index = state.keamanan.findIndex(
+          item => item.id === action.payload.data.id,
+        );
+        if (index !== -1) {
+          state.keamanan[index] = action.payload.data;
+        }
+      })
+      .addCase(deleteKeamanan.fulfilled, (state, action) => {
+        state.keamanan = state.keamanan.filter(
+          item => item.id !== action.payload,
+        );
       });
   },
 });

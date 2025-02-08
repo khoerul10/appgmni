@@ -20,24 +20,32 @@ export const menuAdmin = [
   },
   {
     id: 3,
-    name: 'Rekomendasi',
-    icon: 'user-edit',
+    name: 'Keamanan',
+    icon: 'lock',
     onClick: () => {
-      NavigationHelper.navigate(screenName.Kost); // Navigate
+      NavigationHelper.navigate(screenName.Keamanan); // Navigate
     },
   },
   {
     id: 4,
-    name: 'laporan',
-    icon: 'sign-out-alt',
+    name: 'Harga',
+    icon: 'coins',
+    onClick: () => {
+      NavigationHelper.navigate(screenName.Keamanan); // Navigate
+    },
+  },
+  {
+    id: 5,
+    name: 'Jarak',
+    icon: 'route',
     onClick: () => {
       NavigationHelper.navigate(screenName.Kost); // Navigate
     },
   },
   {
-    id: 5,
+    id: 6,
     name: 'laporan',
-    icon: 'sign-out-alt',
+    icon: 'border-style',
     onClick: () => {
       NavigationHelper.navigate(screenName.Kost); // Navigate
     },

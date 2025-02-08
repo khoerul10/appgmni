@@ -61,3 +61,42 @@ export const getKeamanan = createAsyncThunk(
     }
   },
 );
+
+export const addKeamanan = createAsyncThunk(
+  'kriteria/addKeamanan',
+  async(data, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.post('/kriteria/keamanan', data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const editKeamanan = createAsyncThunk(
+  'kriteria/editKeamanan',
+  async({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await axiosInterface.put(
+        `/kriteria/keamanan/${id}`,
+        data,
+      );
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
+
+export const deleteKeamanan = createAsyncThunk(
+  'kriteria/deleteKeamanan',
+  async(id, { rejectWithValue }) => {
+    try {
+      await axiosInterface.delete(`/kriteria/keamanan/${id}`);
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data || err.message);
+    }
+  },
+);
