@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from 'utils/colors';
+import DownloadPDFButton from './DownloadPDF';
 
 const DetailKost = ({ route }) => {
   const id = route.params;
@@ -100,6 +101,7 @@ const DetailKost = ({ route }) => {
         <Text style={ styles.sectionTitle }>Keamanan</Text>
         <Text style={ styles.keamanan }>✓ { data?.keamananDetail?.keamanan }</Text>
       </ScrollView>
+      <DownloadPDFButton kostId={ id } />
     </>
   );
 };

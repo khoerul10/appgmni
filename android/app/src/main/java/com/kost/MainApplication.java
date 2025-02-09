@@ -16,6 +16,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import com.dieam.reactnativepushnotification.ReactNativePushNotificationPackage;
 import com.microsoft.codepush.react.CodePush;
+import com.vinzscam.reactnativefileviewer.RNFileViewerPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
