@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Header } from 'components/index';
 import styles from './style';
 import useKeamanan from './useKeamanan';
+import PDFDownloadButton from '../PDFDownloadButton';
 
 const Keamanan = () => {
   const {
@@ -29,49 +30,52 @@ const Keamanan = () => {
   } = useKeamanan();
 
   return (
-    <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
+    <View style={ { flex: 1, backgroundColor: 'white' } }>
       <Header.Basic title='Keamanan' />
-      <View style={ styles.container }>
-        <TouchableOpacity
-          onPress={ () => setModalVisible(true) }
-          style={ styles.addButton }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='white' /> Tambah Keamanan
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        onPress={ () => setModalVisible(true) }
+        style={ styles.addButton }>
+        <Text style={ styles.addText }>
+          <Icon name='add' size={ 20 } color='white' /> Tambah Keamanan
+        </Text>
+      </TouchableOpacity>
 
-        <FlatList
-          data={ keamananData }
-          keyExtractor={ item => item.id_keamanan.toString() }
-          refreshing={ loading }
-          onRefresh={ () => dispatch(getKeamanan()) }
-          renderItem={ ({ item }) => (
-            <View style={ styles.row }>
-              <View style={ styles.actionCell }>
-                <TouchableOpacity onPress={ () => openEditModal(item) }>
-                  <Icon
-                    name='edit'
-                    size={ 20 }
-                    color='blue'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={ () => handleDelete(item.id_keamanan) }>
-                  <Icon
-                    name='delete'
-                    size={ 20 }
-                    color='red'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-              </View>
-              <Text style={ styles.cell }>{ item.keamanan }</Text>
-              <Text style={ styles.cell }>{ item.bobot }</Text>
-            </View>
-          ) }
-        />
+      <View style={ styles.tableHeader }>
+        <Text style={ styles.actionHeaderCell }>Aksi</Text>
+        <Text style={ styles.headerCell }>Keamanan</Text>
+        <Text style={ styles.headerCell }>Bobot</Text>
       </View>
+
+      <FlatList
+        data={ keamananData }
+        keyExtractor={ item => item.id_keamanan.toString() }
+        refreshing={ loading }
+        onRefresh={ () => dispatch(getKeamanan()) }
+        renderItem={ ({ item }) => (
+          <View style={ styles.row }>
+            <View style={ styles.actionCell }>
+              <TouchableOpacity onPress={ () => openEditModal(item) }>
+                <Icon
+                  name='edit'
+                  size={ 20 }
+                  color='blue'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ () => handleDelete(item.id_keamanan) }>
+                <Icon
+                  name='delete'
+                  size={ 20 }
+                  color='red'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={ styles.cell }>{ item.keamanan }</Text>
+            <Text style={ styles.cell }>{ item.bobot }</Text>
+          </View>
+        ) }
+      />
 
       { /* Modal for Adding/Editing */ }
       <Modal visible={ modalVisible } animationType='slide' transparent>
@@ -106,6 +110,8 @@ const Keamanan = () => {
           </View>
         </View>
       </Modal>
+
+      <PDFDownloadButton dataName='keamanan' />
     </View>
   );
 };

@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
   addButton: {
     backgroundColor: Colors.blue,
     padding: 10,
+    margin: 10,
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: 16,
@@ -18,7 +19,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#fff',
   },
-  cell: { flex: 4, paddingHorizontal: 10, fontSize: 14, color: '#444' },
+  tableHeader: {
+    flexDirection: 'row',
+    backgroundColor: '#ddd',
+    padding: 10,
+    borderBottomWidth: 1,
+    borderColor: '#bbb',
+  },
+  actionHeaderCell: {
+    flex: 2,
+    flexDirection: 'row',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  headerCell: {
+    flex: 3,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    fontSize: 14,
+    color: '#333',
+  },
+  cell: { flex: 3, paddingHorizontal: 10, fontSize: 14, color: '#444' },
   actionCell: { flex: 2, flexDirection: 'row', justifyContent: 'space-around' },
   iconButton: { marginHorizontal: 4, padding: 6 },
   modalContainer: {

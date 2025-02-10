@@ -13,6 +13,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Colors } from 'utils/colors';
 import useKost from 'hooks-app/kost/useKost';
 import { Header } from 'components/index';
+import PDFDownloadButton from '../category/PDFDownloadButton';
 
 const Kost = () => {
   const { data, handleAdd, handleDelete, handleView, isRefreshing, onRefresh } =
@@ -91,6 +92,7 @@ const Kost = () => {
         }
         contentContainerStyle={ styles.list }
       />
+      <PDFDownloadButton dataName='kost' />
     </View>
   );
 };

@@ -22,7 +22,8 @@ const DownloadPDFButton = ({ kostId }) => {
       setIsLoading(true);
       setProgress(0);
 
-      const url = `http://10.0.2.2:5001/api/report/kost/${kostId}`;
+      // const url = `http://10.0.2.2:5001/api/report/kost/${kostId}`;
+      const url = `http://209.135.168.111:5001/api/report/kost/${kostId}`;
 
       const downloadPath =
         Platform.OS === 'android'

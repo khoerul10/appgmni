@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
   addButton: {
     backgroundColor: Colors.blue,
     padding: 10,
+    margin: 10,
     borderRadius: 8,
     alignItems: 'center',
     marginBottom: 16,
@@ -24,6 +25,13 @@ const styles = StyleSheet.create({
     padding: 10,
     borderBottomWidth: 1,
     borderColor: '#bbb',
+  },
+  actionHeaderCell: {
+    flex: 2,
+    flexDirection: 'row',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    color: '#333',
   },
   headerCell: {
     flex: 4,

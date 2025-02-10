@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Header } from 'components/index';
 import styles from './style';
 import useLuasKamar from './useLuasKamar';
+import PDFDownloadButton from '../PDFDownloadButton';
 
 const LuasKamar = () => {
   const {
@@ -45,56 +46,54 @@ const LuasKamar = () => {
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
       <Header.Basic title='Luas Kamar' />
-      <View style={ styles.container }>
-        <TouchableOpacity
-          onPress={ () => setModalVisible(true) }
-          style={ styles.addButton }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='white' /> Tambah Luas Kamar
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        onPress={ () => setModalVisible(true) }
+        style={ styles.addButton }>
+        <Text style={ styles.addText }>
+          <Icon name='add' size={ 20 } color='white' /> Tambah Luas Kamar
+        </Text>
+      </TouchableOpacity>
 
-        <View style={ styles.tableHeader }>
-          <Text style={ styles.headerCell }>Aksi</Text>
-          <Text style={ styles.headerCell }>Panjang</Text>
-          <Text style={ styles.headerCell }>Lebar</Text>
-          <Text style={ styles.headerCell }>Luas</Text>
-          <Text style={ styles.headerCell }>Bobot</Text>
-        </View>
-
-        <FlatList
-          data={ luasKamarData }
-          keyExtractor={ item => item.id_luas.toString() }
-          refreshing={ loading }
-          onRefresh={ () => dispatch(getLuasKamar()) }
-          renderItem={ ({ item }) => (
-            <View style={ styles.row }>
-              <View style={ styles.cell }>
-                <TouchableOpacity onPress={ () => openEditModal(item) }>
-                  <Icon
-                    name='edit'
-                    size={ 20 }
-                    color='blue'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={ () => handleDelete(item.id_luas) }>
-                  <Icon
-                    name='delete'
-                    size={ 20 }
-                    color='red'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-              </View>
-              <Text style={ styles.cell }>{ item.panjang }</Text>
-              <Text style={ styles.cell }>{ item.lebar }</Text>
-              <Text style={ styles.cell }>{ item.luas }</Text>
-              <Text style={ styles.cell }>{ item.bobot }</Text>
-            </View>
-          ) }
-        />
+      <View style={ styles.tableHeader }>
+        <Text style={ styles.actionHeaderCell }>Aksi</Text>
+        <Text style={ styles.headerCell }>Panjang</Text>
+        <Text style={ styles.headerCell }>Lebar</Text>
+        <Text style={ styles.headerCell }>Luas</Text>
+        <Text style={ styles.headerCell }>Bobot</Text>
       </View>
+
+      <FlatList
+        data={ luasKamarData }
+        keyExtractor={ item => item.id_luas.toString() }
+        refreshing={ loading }
+        onRefresh={ () => dispatch(getLuasKamar()) }
+        renderItem={ ({ item }) => (
+          <View style={ styles.row }>
+            <View style={ styles.actionCell }>
+              <TouchableOpacity onPress={ () => openEditModal(item) }>
+                <Icon
+                  name='edit'
+                  size={ 20 }
+                  color='blue'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ () => handleDelete(item.id_luas) }>
+                <Icon
+                  name='delete'
+                  size={ 20 }
+                  color='red'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={ styles.cell }>{ item.panjang }</Text>
+            <Text style={ styles.cell }>{ item.lebar }</Text>
+            <Text style={ styles.cell }>{ item.luas }</Text>
+            <Text style={ styles.cell }>{ item.bobot }</Text>
+          </View>
+        ) }
+      />
 
       { /* Modal for Adding/Editing */ }
       <Modal visible={ modalVisible } animationType='slide' transparent>
@@ -147,6 +146,8 @@ const LuasKamar = () => {
           </View>
         </View>
       </Modal>
+
+      <PDFDownloadButton dataName='luas' />
     </View>
   );
 };

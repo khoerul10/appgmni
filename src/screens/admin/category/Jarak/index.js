@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Header } from 'components/index';
 import styles from './style';
 import useJarak from './useJarak';
+import PDFDownloadButton from '../PDFDownloadButton';
 
 const Jarak = () => {
   const {
@@ -33,48 +34,52 @@ const Jarak = () => {
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
       <Header.Basic title='Jarak' />
-      <View style={ styles.container }>
-        <TouchableOpacity
-          onPress={ () => setModalVisible(true) }
-          style={ styles.addButton }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='white' /> Tambah Jarak
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        onPress={ () => setModalVisible(true) }
+        style={ styles.addButton }>
+        <Text style={ styles.addText }>
+          <Icon name='add' size={ 20 } color='white' /> Tambah Jarak
+        </Text>
+      </TouchableOpacity>
 
-        <FlatList
-          data={ jarakData }
-          keyExtractor={ item => item.id_jarak.toString() }
-          refreshing={ loading }
-          onRefresh={ () => dispatch(getJarak()) }
-          renderItem={ ({ item }) => (
-            <View style={ styles.row }>
-              <View style={ styles.actionCell }>
-                <TouchableOpacity onPress={ () => openEditModal(item) }>
-                  <Icon
-                    name='edit'
-                    size={ 20 }
-                    color='blue'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={ () => handleDelete(item.id_jarak) }>
-                  <Icon
-                    name='delete'
-                    size={ 20 }
-                    color='red'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-              </View>
-              <Text style={ styles.cell }>
-                { item.jarak } { item.satuan }
-              </Text>
-              <Text style={ styles.cell }>{ item.bobot }</Text>
-            </View>
-          ) }
-        />
+      <View style={ styles.tableHeader }>
+        <Text style={ styles.actionHeaderCell }>Aksi</Text>
+        <Text style={ styles.headerCell }>Jarak</Text>
+        <Text style={ styles.headerCell }>Bobot</Text>
       </View>
+
+      <FlatList
+        data={ jarakData }
+        keyExtractor={ item => item.id_jarak.toString() }
+        refreshing={ loading }
+        onRefresh={ () => dispatch(getJarak()) }
+        renderItem={ ({ item }) => (
+          <View style={ styles.row }>
+            <View style={ styles.actionCell }>
+              <TouchableOpacity onPress={ () => openEditModal(item) }>
+                <Icon
+                  name='edit'
+                  size={ 20 }
+                  color='blue'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ () => handleDelete(item.id_jarak) }>
+                <Icon
+                  name='delete'
+                  size={ 20 }
+                  color='red'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={ styles.cell }>
+              { item.jarak } { item.satuan }
+            </Text>
+            <Text style={ styles.cell }>{ item.bobot }</Text>
+          </View>
+        ) }
+      />
 
       { /* Modal for Adding/Editing */ }
       <Modal visible={ modalVisible } animationType='slide' transparent>
@@ -143,6 +148,8 @@ const Jarak = () => {
           </View>
         </View>
       </Modal>
+
+      <PDFDownloadButton dataName='jarak' />
     </View>
   );
 };

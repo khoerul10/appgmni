@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Header } from 'components/index';
 import styles from './style';
 import useFasilitas from './useFasilitas';
+import PDFDownloadButton from '../PDFDownloadButton';
 
 const Fasilitas = () => {
   const {
@@ -36,54 +37,57 @@ const Fasilitas = () => {
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
       <Header.Basic title='Fasilitas' />
-      <View style={ styles.container }>
-        <TouchableOpacity
-          onPress={ () => {
-            resetForm();
-            setModalVisible(true);
-          } }
-          style={ styles.addButton }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='white' /> Tambah Fasilitas
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        onPress={ () => {
+          resetForm();
+          setModalVisible(true);
+        } }
+        style={ styles.addButton }>
+        <Text style={ styles.addText }>
+          <Icon name='add' size={ 20 } color='white' /> Tambah Fasilitas
+        </Text>
+      </TouchableOpacity>
 
-        <FlatList
-          data={ fasilitasData }
-          keyExtractor={ item => item.id_fasilitas.toString() }
-          refreshing={ loading }
-          onRefresh={ handleRefresh }
-          renderItem={ ({ item }) => (
-            <View style={ styles.row }>
-              <View style={ styles.actionCell }>
-                <TouchableOpacity onPress={ () => openEditModal(item) }>
-                  <Icon
-                    name='edit'
-                    size={ 20 }
-                    color='blue'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={ () => handleDelete(item.id_fasilitas) }>
-                  <Icon
-                    name='delete'
-                    size={ 20 }
-                    color='red'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-              </View>
-              <Text style={ styles.cell }>
-                { Array.isArray(item.fasilitas)
-                  ? item.fasilitas.join(', ')
-                  : JSON.stringify(item.fasilitas) }
-              </Text>
-              <Text style={ styles.cell }>{ item.bobot }</Text>
-            </View>
-          ) }
-        />
+      <View style={ styles.tableHeader }>
+        <Text style={ styles.actionHeaderCell }>Aksi</Text>
+        <Text style={ styles.headerCell }>Fasilitas</Text>
+        <Text style={ styles.headerCell }>Bobot</Text>
       </View>
+
+      <FlatList
+        data={ fasilitasData }
+        keyExtractor={ item => item.id_fasilitas.toString() }
+        refreshing={ loading }
+        onRefresh={ handleRefresh }
+        renderItem={ ({ item }) => (
+          <View style={ styles.row }>
+            <View style={ styles.actionCell }>
+              <TouchableOpacity onPress={ () => openEditModal(item) }>
+                <Icon
+                  name='edit'
+                  size={ 20 }
+                  color='blue'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ () => handleDelete(item.id_fasilitas) }>
+                <Icon
+                  name='delete'
+                  size={ 20 }
+                  color='red'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={ styles.cell }>
+              { Array.isArray(item.fasilitas)
+                ? item.fasilitas.join(', ')
+                : JSON.stringify(item.fasilitas) }
+            </Text>
+            <Text style={ styles.cell }>{ item.bobot }</Text>
+          </View>
+        ) }
+      />
 
       { /* Modal for Adding/Editing */ }
       <Modal visible={ modalVisible } animationType='slide' transparent>
@@ -142,6 +146,8 @@ const Fasilitas = () => {
           </View>
         </View>
       </Modal>
+
+      <PDFDownloadButton dataName='fasilitas' />
     </View>
   );
 };

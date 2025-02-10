@@ -11,6 +11,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Header } from 'components/index';
 import styles from './style';
 import useHarga from './useHarga';
+import PDFDownloadButton from '../PDFDownloadButton';
 
 const Harga = () => {
   const {
@@ -34,47 +35,52 @@ const Harga = () => {
   return (
     <View style={ { flex: 1, backgroundColor: '#f9f9f9' } }>
       <Header.Basic title='Harga' />
-      <View style={ styles.container }>
-        <TouchableOpacity
-          onPress={ () => setModalVisible(true) }
-          style={ styles.addButton }>
-          <Text style={ styles.addText }>
-            <Icon name='add' size={ 20 } color='white' /> Tambah Harga
-          </Text>
-        </TouchableOpacity>
+      <TouchableOpacity
+        onPress={ () => setModalVisible(true) }
+        style={ styles.addButton }>
+        <Text style={ styles.addText }>
+          <Icon name='add' size={ 20 } color='white' /> Tambah Harga
+        </Text>
+      </TouchableOpacity>
 
-        <FlatList
-          data={ hargaData }
-          keyExtractor={ item => item.harga_id.toString() }
-          refreshing={ loading }
-          onRefresh={ handleRefresh }
-          renderItem={ ({ item }) => (
-            <View style={ styles.row }>
-              <View style={ styles.actionCell }>
-                <TouchableOpacity onPress={ () => openEditModal(item) }>
-                  <Icon
-                    name='edit'
-                    size={ 20 }
-                    color='blue'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={ () => handleDelete(item.harga_id) }>
-                  <Icon
-                    name='delete'
-                    size={ 20 }
-                    color='red'
-                    style={ styles.iconButton }
-                  />
-                </TouchableOpacity>
-              </View>
-              <Text style={ styles.cell }>{ item.min_harga }</Text>
-              <Text style={ styles.cell }>{ item.max_harga }</Text>
-              <Text style={ styles.cell }>{ item.bobot }</Text>
-            </View>
-          ) }
-        />
+      <View style={ styles.tableHeader }>
+        <Text style={ styles.tableHeaderCell }>Aksi</Text>
+        <Text style={ styles.headerCell }>Min Harga</Text>
+        <Text style={ styles.headerCell }>Max Harga</Text>
+        <Text style={ styles.headerCell }>Bobot</Text>
       </View>
+
+      <FlatList
+        data={ hargaData }
+        keyExtractor={ item => item.harga_id.toString() }
+        refreshing={ loading }
+        onRefresh={ handleRefresh }
+        renderItem={ ({ item }) => (
+          <View style={ styles.row }>
+            <View style={ styles.actionCell }>
+              <TouchableOpacity onPress={ () => openEditModal(item) }>
+                <Icon
+                  name='edit'
+                  size={ 20 }
+                  color='blue'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={ () => handleDelete(item.harga_id) }>
+                <Icon
+                  name='delete'
+                  size={ 20 }
+                  color='red'
+                  style={ styles.iconButton }
+                />
+              </TouchableOpacity>
+            </View>
+            <Text style={ styles.cell }>{ item.min_harga }</Text>
+            <Text style={ styles.cell }>{ item.max_harga }</Text>
+            <Text style={ styles.cell }>{ item.bobot }</Text>
+          </View>
+        ) }
+      />
 
       { /* Modal for Adding/Editing */ }
       <Modal visible={ modalVisible } animationType='slide' transparent>
@@ -117,6 +123,8 @@ const Harga = () => {
           </View>
         </View>
       </Modal>
+
+      <PDFDownloadButton dataName='harga' />
     </View>
   );
 };
