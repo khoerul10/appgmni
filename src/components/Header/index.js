@@ -11,10 +11,10 @@ const Login = ({ titleOne, titleTwo }) => {
   return (
     <View style={ Styles.container }>
       <View style={ { flex: 1 } }>
-        <Text weight='bold' color={ Colors.blue } size='xl'>
+        <Text weight='bold' color={ Colors.white } size='xl'>
           { titleOne }
         </Text>
-        <Text weight='medium' color={ Colors.blue } size='s'>
+        <Text weight='medium' color={ Colors.white } size='s'>
           { titleTwo }
         </Text>
       </View>
