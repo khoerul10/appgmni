@@ -41,7 +41,8 @@ const Favorit = () => {
               { kost.nama_kost || 'Nama Kost Tidak Tersedia' }
             </Text>
             <Text style={ Styles.price }>
-              { kost.harga || 'Harga Tidak Tersedia' }
+              Rp { kost?.harga ? kost?.harga.toLocaleString('id-ID') : '0' } /
+              bulan
             </Text>
             <Text style={ Styles.address }>
               { kost.alamat || 'Alamat Tidak Tersedia' }

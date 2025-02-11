@@ -82,7 +82,10 @@ const HasilSPK = ({ route }) => {
                   } }>
                   { item.status }
                 </Text>
-                <Text style={ Styles.price }>{ item.harga }</Text>
+                <Text style={ Styles.price }>
+                  Rp { item?.harga ? item?.harga.toLocaleString('id-ID') : '0' } /
+                  bulan
+                </Text>
                 <Text style={ Styles.address }>{ item.alamat }</Text>
               </View>
             </TouchableOpacity>
