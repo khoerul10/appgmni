@@ -2,7 +2,7 @@ import Header from 'components/Header';
 import { Loading } from 'components/index';
 import PhotoSlider from 'components/Slider/PhotoSlider';
 import useKostDetail from 'hooks-app/kost/useKostDetail';
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   StyleSheet,
   View,
@@ -17,13 +17,11 @@ import DownloadPDFButton from './DownloadPDF';
 const DetailKost = ({ route }) => {
   const id = route.params;
 
-  const { loadingGetKost, data, error, handleAddFavorit } = useKostDetail(id);
+  const { loadingGetKost, data, handleAddFavorit } = useKostDetail(id);
 
-  useEffect(() => {
-    if (loadingGetKost) {
-      <Loading />;
-    }
-  }, [loadingGetKost]);
+  if (loadingGetKost) {
+    return <Loading />;
+  }
 
   const fasilitasArray = (() => {
     try {

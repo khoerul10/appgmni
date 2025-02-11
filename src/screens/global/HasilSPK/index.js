@@ -75,6 +75,13 @@ const HasilSPK = ({ route }) => {
               />
               <View style={ Styles.textView }>
                 <Text style={ Styles.title }>{ item.nama_kost }</Text>
+                <Text
+                  style={ {
+                    color:
+                      item.status === 'tersedia' ? Colors.tosca : Colors.red,
+                  } }>
+                  { item.status }
+                </Text>
                 <Text style={ Styles.price }>{ item.harga }</Text>
                 <Text style={ Styles.address }>{ item.alamat }</Text>
               </View>

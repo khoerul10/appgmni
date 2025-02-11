@@ -82,7 +82,7 @@ const Spk = () => {
       keyboardShouldPersistTaps='handled'>
       <Header.Basic title='Search (SPK)' size='s' />
       <View style={ styles.content }>
-        <Text style={ styles.title }>Filter Pencarian Kost</Text>
+        <Text style={ styles.title }>SPK GetKost</Text>
         <Formik
           initialValues={ {
             Harga: 0,
