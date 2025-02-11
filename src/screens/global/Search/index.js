@@ -118,6 +118,12 @@ const Search = () => {
           />
           <View style={ Styles.textView }>
             <Text style={ Styles.title }>{ item.nama_kost }</Text>
+            <Text
+              style={ {
+                color: item.status === 'tersedia' ? Colors.tosca : Colors.red,
+              } }>
+              { item.status }
+            </Text>
             <Text style={ Styles.price }>
               Rp { item?.harga ? item?.harga.toLocaleString('id-ID') : '0' } /
               bulan
