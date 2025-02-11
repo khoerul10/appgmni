@@ -12,6 +12,7 @@ import {
 import { Formik } from 'formik';
 import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
+import { Colors } from 'utils/colors';
 
 const ProgressBar = ({ label, value, onChange }) => {
   const progressAnim = React.useRef(new Animated.Value(value)).current;
@@ -137,7 +138,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 5,
   },
-  label: { fontSize: 16, fontWeight: 'bold', flex: 1, marginRight: 5 },
+  label: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    flex: 1,
+    marginRight: 5,
+    color: Colors.black,
+  },
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
@@ -148,6 +155,7 @@ const styles = StyleSheet.create({
     width: 45,
     textAlign: 'center',
     marginHorizontal: 5,
+    color: Colors.black,
   },
   button: { backgroundColor: '#007AFF', padding: 8, borderRadius: 5 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },

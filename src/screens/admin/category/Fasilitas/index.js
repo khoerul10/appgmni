@@ -12,6 +12,7 @@ import { Header } from 'components/index';
 import styles from './style';
 import useFasilitas from './useFasilitas';
 import PDFDownloadButton from '../PDFDownloadButton';
+import { Colors } from 'utils/colors';
 
 const Fasilitas = () => {
   const {
@@ -97,9 +98,11 @@ const Fasilitas = () => {
               { editingItem ? 'Edit Fasilitas' : 'Tambah Fasilitas' }
             </Text>
 
+            <Text style={ { color: Colors.black } }>Fasilitas</Text>
             <View style={ styles.inputRow }>
               <TextInput
                 placeholder='Tambahkan fasilitas'
+                placeholderTextColor={ Colors.grey }
                 value={ inputFasilitas }
                 onChangeText={ setInputFasilitas }
                 style={ styles.inputFlex }
@@ -125,11 +128,13 @@ const Fasilitas = () => {
               )) }
             </View>
 
+            <Text style={ { color: Colors.black } }>Bobot</Text>
             <TextInput
               placeholder='Bobot'
               value={ bobot }
               onChangeText={ setBobot }
               keyboardType='numeric'
+              placeholderTextColor={ Colors.grey }
               style={ styles.input }
             />
 

@@ -92,7 +92,13 @@ const Search = () => {
               </Text>
             </TouchableOpacity>
 
-            <Text style={ { fontSize: 20, fontWeight: 'bold', marginTop: 10 } }>
+            <Text
+              style={ {
+                fontSize: 20,
+                fontWeight: 'bold',
+                marginTop: 10,
+                color: Colors.black,
+              } }>
               List Kost
             </Text>
           </View>

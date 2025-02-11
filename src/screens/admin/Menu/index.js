@@ -9,37 +9,35 @@ const Menu = () => {
   return (
     <>
       <Header.Basic title='Master Data' />
-      <View style={ Styles.container }>
-        { /* Header Illustration */ }
+      { /* Header Illustration */ }
 
-        { /* Title */ }
-        { /* <Text style={Styles.title}>Get Kost</Text>
+      { /* Title */ }
+      { /* <Text style={Styles.title}>Get Kost</Text>
         <Text style={Styles.subtitle}>
           Temukan tempat tinggal sementara yang sesuai dengan keinginan anda
         </Text> */ }
 
-        { /* Menu Buttons */ }
-        <View style={ Styles.menuContainer }>
-          { menuAdmin.map(item => (
-            <TouchableOpacity
-              key={ item.id }
-              onPress={ () => item.onClick() }
-              disabled={ !item.onClick }
-              style={ Styles.menuButton }>
-              { item.onClick && (
-                <>
-                  <FontAwesome5
-                    name={ item.icon }
-                    size={ 24 }
-                    color='#000'
-                    style={ Styles.icon }
-                  />
-                  <Text style={ Styles.menuText }>{ item.name }</Text>
-                </>
-              ) }
-            </TouchableOpacity>
-          )) }
-        </View>
+      { /* Menu Buttons */ }
+      <View style={ Styles.menuContainer }>
+        { menuAdmin.map(item => (
+          <TouchableOpacity
+            key={ item.id }
+            onPress={ () => item.onClick() }
+            disabled={ !item.onClick }
+            style={ Styles.menuButton }>
+            { item.onClick && (
+              <>
+                <FontAwesome5
+                  name={ item.icon }
+                  size={ 24 }
+                  color='#000'
+                  style={ Styles.icon }
+                />
+                <Text style={ Styles.menuText }>{ item.name }</Text>
+              </>
+            ) }
+          </TouchableOpacity>
+        )) }
       </View>
     </>
   );

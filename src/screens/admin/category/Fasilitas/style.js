@@ -55,18 +55,27 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 8,
   },
-  modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: Colors.black,
+  },
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 5,
     padding: 10,
     marginBottom: 10,
+    color: Colors.black,
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10,
+  },
+  inputLabel: {
+    color: Colors.black,
   },
   inputFlex: {
     flex: 1, // Mengambil sisa ruang yang tersedia
@@ -74,6 +83,7 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 5,
     padding: 10,
+    color: Colors.black,
   },
   addFasilitasButton: {
     padding: 5, // Cukup untuk membungkus ikon

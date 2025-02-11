@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import CheckBox from '..';
+import { Colors } from 'utils/colors';
 
 const FilterCheckbox = ({
   title,
@@ -13,7 +14,9 @@ const FilterCheckbox = ({
 }) => {
   return (
     <>
-      <Text style={ { marginBottom: 5, fontWeight: 'bold' } }>{ title } :</Text>
+      <Text style={ { marginBottom: 5, fontWeight: 'bold', color: Colors.black } }>
+        { title } :
+      </Text>
       { options.map(item => {
         // Handle the case where the label is an array, such as for 'fasilitas'
         let labelText = item[labelKey];

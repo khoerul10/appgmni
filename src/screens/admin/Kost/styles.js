@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { Colors } from 'utils/colors';
 
 const styles = StyleSheet.create({
   container: {
@@ -19,6 +20,7 @@ const styles = StyleSheet.create({
   label: {
     marginBottom: 5,
     fontWeight: 'bold',
+    color: Colors.black,
   },
   input: {
     borderWidth: 1,
@@ -28,6 +30,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     fontSize: 16,
     backgroundColor: '#f9f9f9',
+    color: Colors.black,
   },
   textArea: {
     height: 100, // Adjust height based on your design

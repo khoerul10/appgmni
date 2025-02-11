@@ -60,7 +60,9 @@ const FlastlistPopular = ({ data }) => {
           paddingHorizontal: 12,
           marginTop: 15,
         } }>
-        <Text style={ { fontWeight: '600' } }>Paling Banyak Diminati</Text>
+        <Text style={ { fontWeight: '600', color: Colors.black } }>
+          Paling Banyak Diminati
+        </Text>
       </View>
       <FlatList
         horizontal
@@ -129,7 +131,9 @@ const Home = () => {
               paddingHorizontal: 12,
               marginTop: 10,
             } }>
-            <Text style={ { fontWeight: '600' } }>Terbaru</Text>
+            <Text style={ { fontWeight: '600', color: Colors.black } }>
+              Terbaru
+            </Text>
           </View>
         }
         ListFooterComponent={ <FlastlistPopular data={ dataFav } /> }

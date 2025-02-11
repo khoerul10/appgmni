@@ -12,6 +12,7 @@ import { Header } from 'components/index';
 import styles from './style';
 import useLuasKamar from './useLuasKamar';
 import PDFDownloadButton from '../PDFDownloadButton';
+import { Colors } from 'utils/colors';
 
 const LuasKamar = () => {
   const {
@@ -102,32 +103,36 @@ const LuasKamar = () => {
             <Text style={ styles.modalTitle }>
               { editingItem ? 'Edit Luas Kamar' : 'Tambah Luas Kamar' }
             </Text>
-            <Text style={ styles.label }>Panjang</Text>
+            <Text style={ { color: Colors.black } }>Panjang</Text>
             <TextInput
               placeholder='Panjang'
+              placeholderTextColor={ Colors.grey }
               value={ panjang }
               onChangeText={ handlePanjangChange }
               keyboardType='numeric'
               style={ styles.input }
             />
-            <Text style={ styles.label }>Lebar</Text>
+            <Text style={ { color: Colors.black } }>Lebar</Text>
             <TextInput
               placeholder='Lebar'
+              placeholderTextColor={ Colors.grey }
               value={ lebar }
               onChangeText={ handleLebarChange }
               keyboardType='numeric'
               style={ styles.input }
             />
-            <Text style={ styles.label }>Luas</Text>
+            <Text style={ { color: Colors.black } }>Luas</Text>
             <TextInput
               placeholder='Luas'
+              // placeholderTextColor={Colors.grey}
               value={ luas }
               editable={ false }
-              style={ [styles.input, { backgroundColor: '#ddd' }] }
+              style={ { backgroundColor: '#ddd', color: Colors.secondGrey } }
             />
-            <Text style={ styles.label }>Bobot</Text>
+            <Text style={ { color: Colors.black } }>Bobot</Text>
             <TextInput
               placeholder='Bobot'
+              placeholderTextColor={ Colors.grey }
               value={ bobot }
               onChangeText={ setBobot }
               keyboardType='numeric'

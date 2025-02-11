@@ -16,6 +16,7 @@ import { Header, CheckBoxFilter } from 'components/index';
 import { NavigationHelper } from 'helpers/index';
 import screenName from 'config/screenName';
 import { validationKost } from 'utils/validationUtils';
+import { Colors } from 'utils/colors';
 
 const Loading = React.lazy(() => import('../../../components/Loading'));
 
@@ -84,6 +85,7 @@ const KostAdd = () => {
                 <Text style={ styles.label }>Nama Kost* :</Text>
                 <TextInput
                   placeholder='Masukkan Nama Kost'
+                  placeholderTextColor={ Colors.grey }
                   value={ values.namaKost }
                   onChangeText={ handleChange('namaKost') }
                   onBlur={ handleBlur('namaKost') }
@@ -96,6 +98,7 @@ const KostAdd = () => {
                 <Text style={ styles.label }>Harga Kost* :</Text>
                 <TextInput
                   placeholder='Masukkan Harga Kost'
+                  placeholderTextColor={ Colors.grey }
                   value={ formattedHarga }
                   onChangeText={ text => {
                     // Format the text for display as currency
@@ -207,6 +210,7 @@ const KostAdd = () => {
                 <Text style={ styles.label }>Alamat Kost:</Text>
                 <TextInput
                   placeholder='Masukkan Alamat'
+                  placeholderTextColor={ Colors.grey }
                   value={ values.alamat }
                   onChangeText={ handleChange('alamat') }
                   onBlur={ handleBlur('alamat') }
@@ -221,6 +225,7 @@ const KostAdd = () => {
                 <Text style={ styles.label }>Deskripsi Kost:</Text>
                 <TextInput
                   placeholder='Masukkan Deskripsi'
+                  placeholderTextColor={ Colors.grey }
                   value={ values.deskripsi }
                   onChangeText={ handleChange('deskripsi') }
                   onBlur={ handleBlur('deskripsi') }

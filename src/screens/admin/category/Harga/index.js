@@ -12,6 +12,7 @@ import { Header } from 'components/index';
 import styles from './style';
 import useHarga from './useHarga';
 import PDFDownloadButton from '../PDFDownloadButton';
+import { Colors } from 'utils/colors';
 
 const Harga = () => {
   const {
@@ -89,22 +90,28 @@ const Harga = () => {
             <Text style={ styles.modalTitle }>
               { editingItem ? 'Edit Harga' : 'Tambah Harga' }
             </Text>
+            <Text style={ { color: Colors.black } }>Harga Min</Text>
             <TextInput
-              placeholder='Min'
+              placeholder='Masukkan Minimal Harga'
               value={ min }
+              placeholderTextColor={ Colors.black }
               onChangeText={ setMin }
               keyboardType='numeric'
               style={ styles.input }
             />
+            <Text style={ { color: Colors.black } }>Harga Max</Text>
             <TextInput
               placeholder='Max'
+              placeholderTextColor={ Colors.black }
               value={ max }
               onChangeText={ setMax }
               keyboardType='numeric'
               style={ styles.input }
             />
+            <Text style={ { color: Colors.black } }>Bobot</Text>
             <TextInput
               placeholder='Bobot'
+              placeholderTextColor={ Colors.black }
               value={ bobot }
               onChangeText={ setBobot }
               keyboardType='numeric'

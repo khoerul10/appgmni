@@ -79,6 +79,7 @@ const Kost = () => {
       <TextInput
         style={ styles.searchBar }
         placeholder='Cari Kost...'
+        placeholderTextColor={ Colors.grey }
         value={ searchQuery }
         onChangeText={ handleSearch }
       />
@@ -107,6 +108,7 @@ const styles = StyleSheet.create({
   searchBar: {
     height: 40,
     borderColor: '#ddd',
+    color: Colors.black,
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 10,

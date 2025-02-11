@@ -14,6 +14,7 @@ import styles from './styles';
 import { Header, CheckBoxFilter } from 'components/index';
 import { validationKost } from 'utils/validationUtils';
 import useKostEdit from './useKostEdit';
+import { Colors } from 'utils/colors';
 
 const Loading = React.lazy(() => import('../../../components/Loading'));
 
@@ -78,6 +79,7 @@ const KostEdit = ({ route }) => {
                 <Text style={ styles.label }>Nama Kost* :</Text>
                 <TextInput
                   placeholder='Masukkan Nama Kost'
+                  placeholderTextColor={ Colors.grey }
                   value={ values.namaKost }
                   onChangeText={ handleChange('namaKost') }
                   onBlur={ handleBlur('namaKost') }

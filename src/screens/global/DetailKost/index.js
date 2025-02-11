@@ -87,7 +87,11 @@ const DetailKost = ({ route }) => {
         <Text style={ styles.sectionTitle }>Fasilitas</Text>
         <View style={ styles.facilities }>
           { fasilitasArray.length > 0 &&
-            fasilitasArray.map((item, i) => <Text key={ i }>✓ { item }</Text>) }
+            fasilitasArray.map((item, i) => (
+              <Text style={ { color: Colors.black } } key={ i }>
+                ✓ { item }
+              </Text>
+            )) }
         </View>
         { /* Lokasi */ }
         <Text style={ styles.sectionTitle }>Lokasi</Text>
@@ -122,6 +126,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: 'bold',
+    color: Colors.blue,
   },
   price: {
     fontSize: 16,
@@ -133,26 +138,31 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginVertical: 8,
     marginLeft: 16,
+    color: Colors.black,
   },
   description: {
     fontSize: 14,
     marginHorizontal: 16,
     marginBottom: 8,
     lineHeight: 20,
+    color: Colors.black,
   },
   facilities: {
     marginHorizontal: 16,
     marginBottom: 8,
+    color: Colors.black,
   },
   location: {
     marginHorizontal: 16,
     marginBottom: 8,
     fontSize: 14,
+    color: Colors.black,
   },
   keamanan: {
     marginHorizontal: 16,
     marginBottom: 120,
     fontSize: 14,
+    color: Colors.black,
   },
   buttonContainer: {
     flexDirection: 'row',

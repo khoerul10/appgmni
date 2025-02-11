@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { Colors } from 'utils/colors';
 
 const Styles = StyleSheet.create({
   contentContainer: {
@@ -67,6 +68,7 @@ const Styles = StyleSheet.create({
     paddingBottom: 10,
   },
   title: {
+    color: Colors.blue,
     fontSize: 16,
     fontWeight: 'bold',
     textAlign: 'left',

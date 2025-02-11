@@ -12,6 +12,7 @@ import { Header } from 'components/index';
 import styles from './style';
 import useKeamanan from './useKeamanan';
 import PDFDownloadButton from '../PDFDownloadButton';
+import { Colors } from 'utils/colors';
 
 const Keamanan = () => {
   const {
@@ -84,14 +85,18 @@ const Keamanan = () => {
             <Text style={ styles.modalTitle }>
               { editingItem ? 'Edit Keamanan' : 'Tambah Keamanan' }
             </Text>
+            <Text style={ { color: Colors.black } }>Keamanan</Text>
             <TextInput
               placeholder='Keamanan'
+              placeholderTextColor={ Colors.black }
               value={ keamanan }
               onChangeText={ setKeamanan }
               style={ styles.input }
             />
+            <Text style={ { color: Colors.black } }>Bobot</Text>
             <TextInput
               placeholder='Bobot'
+              placeholderTextColor={ Colors.black }
               value={ bobot }
               onChangeText={ setBobot }
               keyboardType='numeric'

@@ -41,7 +41,8 @@ const Login = () => {
                 <CustomTextInput
                   style={ { backgroundColor: Colors.white } }
                   label='Username'
-                  placeholder='Username'
+                  placeholder='Masukkan Username ...'
+                  placeholderTextColor={ Colors.grey }
                   onChangeText={ handleChange('username') }
                   onBlur={ handleBlur('username') }
                   value={ values.username }
@@ -53,7 +54,8 @@ const Login = () => {
                 <CustomTextInput
                   style={ { backgroundColor: Colors.white } }
                   label='Password'
-                  placeholder='Password'
+                  placeholder='Masukkan Password ...'
+                  placeholderTextColor={ Colors.grey }
                   onChangeText={ handleChange('password') }
                   onBlur={ handleBlur('password') }
                   value={ values.password }

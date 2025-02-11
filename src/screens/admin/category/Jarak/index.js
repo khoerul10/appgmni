@@ -12,6 +12,7 @@ import { Header } from 'components/index';
 import styles from './style';
 import useJarak from './useJarak';
 import PDFDownloadButton from '../PDFDownloadButton';
+import { Colors } from 'utils/colors';
 
 const Jarak = () => {
   const {
@@ -93,6 +94,7 @@ const Jarak = () => {
             <Text style={ styles.inputLabel }>Jarak</Text>
             <TextInput
               placeholder='Masukkan Jarak'
+              placeholderTextColor={ Colors.grey }
               value={ jarak }
               onChangeText={ setJarak }
               keyboardType='numeric'
@@ -108,7 +110,12 @@ const Jarak = () => {
                   styles.dropdownItem,
                   satuan === 'meter' && styles.selected,
                 ] }>
-                <Text style={ satuan === 'meter' ? styles.selectedText : null }>
+                <Text
+                  style={
+                    satuan === 'meter'
+                      ? styles.selectedText
+                      : styles.selectedDefault
+                  }>
                   Meter
                 </Text>
               </TouchableOpacity>
@@ -119,7 +126,11 @@ const Jarak = () => {
                   satuan === 'kilometer' && styles.selected,
                 ] }>
                 <Text
-                  style={ satuan === 'kilometer' ? styles.selectedText : null }>
+                  style={
+                    satuan === 'kilometer'
+                      ? styles.selectedText
+                      : styles.selectedDefault
+                  }>
                   Kilometer
                 </Text>
               </TouchableOpacity>
@@ -129,6 +140,7 @@ const Jarak = () => {
             <Text style={ styles.inputLabel }>Bobot</Text>
             <TextInput
               placeholder='Masukkan Bobot'
+              placeholderTextColor={ Colors.grey }
               value={ bobot }
               onChangeText={ setBobot }
               keyboardType='numeric'
