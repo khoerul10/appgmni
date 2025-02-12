@@ -76,7 +76,7 @@ const Search = () => {
             onChangeText={ setSearchQuery } // Perbarui query di state
           />
           <View style={ { paddingHorizontal: 16 } }>
-            <Text style={ { fontSize: 16 } }>
+            <Text style={ { fontSize: 16, color: Colors.grey } }>
               Apakah Anda ingin menggunakan Sistem SPK?
             </Text>
             <TouchableOpacity

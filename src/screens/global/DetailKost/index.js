@@ -97,7 +97,9 @@ const DetailKost = ({ route }) => {
 
         { /* Jarak */ }
         <Text style={ styles.sectionTitle }>Jarak</Text>
-        <Text style={ styles.location }>{ data?.jarakDetail?.jarak }</Text>
+        <Text style={ styles.location }>
+          { data?.jarakDetail?.jarak } { data?.jarakDetail?.satuan }
+        </Text>
 
         { /* Keamanan */ }
         <Text style={ styles.sectionTitle }>Keamanan</Text>
