@@ -75,8 +75,8 @@ const HasilSPK = ({ route }) => {
               />
               <View style={ Styles.textView }>
                 <Text style={ Styles.title }>{ item.nama_kost }</Text>
-                <Text style={ {} }>
-                  spk: { parseFloat(item.presentase.toFixed(1)) }
+                <Text style={ { color: Colors.black } }>
+                  spk: { parseFloat(item.presentase.toFixed(1)) }%
                 </Text>
                 <Text
                   style={ {
