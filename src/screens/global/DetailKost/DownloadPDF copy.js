@@ -5,8 +5,8 @@ import { PermissionsAndroid } from 'react-native';
 
 const downloadPDF = async userId => {
   try {
-    // const url = `http://10.0.2.2:5001/api/report/user/${userId}`;
-    const url = `http://209.135.168.111:5001/api/report/user/${userId}`;
+    const url = `${API_BASE_URL}/report/user/${userId}`;
+    // const url = `http://209.135.168.111:5001/api/report/user/${userId}`;
 
     // Path untuk menyimpan file
     const downloadPath =

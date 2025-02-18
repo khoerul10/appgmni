@@ -12,18 +12,21 @@ import {
 import RNFS from 'react-native-fs';
 import { PermissionsAndroid } from 'react-native';
 import FileViewer from 'react-native-file-viewer';
+import Config from 'react-native-config';
 
 const PDFDownloadButton = ({ dataName }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [progress, setProgress] = useState(0);
+
+  const API_BASE_URL = Config.BASE_URL;
 
   const downloadPDF = async() => {
     try {
       setIsLoading(true);
       setProgress(0);
 
-      const url = `http://209.135.168.111:5001/api/report/${dataName}`;
-      // const url = `http://10.0.2.2:5001/api/report/${dataName}`;
+      // const url = `http://209.135.168.111:5001/api/report/${dataName}`;
+      const url = `${API_BASE_URL}/report/${dataName}`;
 
       const downloadPath =
         Platform.OS === 'android'
