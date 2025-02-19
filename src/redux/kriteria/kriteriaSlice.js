@@ -24,6 +24,7 @@ import {
 
 const initialState = {
   loading: false,
+  loadingKeamanan: false,
   harga: [],
   fasilitas: [],
   jarak: [],
@@ -55,14 +56,16 @@ const kriteriaSlice = createSlice({
       })
       .addCase(editHarga.fulfilled, (state, action) => {
         const index = state.harga.findIndex(
-          item => item.id === action.payload.data.id,
+          item => item.harga_id === action.payload.data.harga_id,
         );
         if (index !== -1) {
           state.harga[index] = action.payload.data;
         }
       })
       .addCase(deleteHarga.fulfilled, (state, action) => {
-        state.harga = state.harga.filter(item => item.id !== action.payload);
+        state.harga = state.harga.filter(
+          item => item.harga_id !== action.payload,
+        );
       });
 
     // Handle Fasilitas
@@ -83,7 +86,7 @@ const kriteriaSlice = createSlice({
       })
       .addCase(editFasilitas.fulfilled, (state, action) => {
         const index = state.fasilitas.findIndex(
-          item => item.id === action.payload.data.id,
+          item => item.id_fasilitas === action.payload.data.id_fasilitas,
         );
         if (index !== -1) {
           state.fasilitas[index] = action.payload.data;
@@ -91,7 +94,7 @@ const kriteriaSlice = createSlice({
       })
       .addCase(deleteFasilitas.fulfilled, (state, action) => {
         state.fasilitas = state.fasilitas.filter(
-          item => item.id !== action.payload,
+          item => item.id_fasilitas !== action.payload,
         );
       });
 
@@ -113,14 +116,16 @@ const kriteriaSlice = createSlice({
       })
       .addCase(editJarak.fulfilled, (state, action) => {
         const index = state.jarak.findIndex(
-          item => item.id === action.payload.data.id,
+          item => item.id_jarak === action.payload.data.id_jarak,
         );
         if (index !== -1) {
           state.jarak[index] = action.payload.data;
         }
       })
       .addCase(deleteJarak.fulfilled, (state, action) => {
-        state.jarak = state.jarak.filter(item => item.id !== action.payload);
+        state.jarak = state.jarak.filter(
+          item => item.id_jarak !== action.payload,
+        );
       });
 
     // Handle Luas Kamar
@@ -141,7 +146,7 @@ const kriteriaSlice = createSlice({
       })
       .addCase(editLuasKamar.fulfilled, (state, action) => {
         const index = state.luasKamar.findIndex(
-          item => item.id === action.payload.data.id,
+          item => item.id_luas === action.payload.data.id_luas,
         );
         if (index !== -1) {
           state.luasKamar[index] = action.payload.data;
@@ -149,21 +154,21 @@ const kriteriaSlice = createSlice({
       })
       .addCase(deleteLuasKamar.fulfilled, (state, action) => {
         state.luasKamar = state.luasKamar.filter(
-          item => item.id !== action.payload,
+          item => item.id_luas !== action.payload,
         );
       });
 
     // Handle Keamanan
     builder
       .addCase(getKeamanan.pending, state => {
-        state.loading = true;
+        state.loadingKeamanan = true;
       })
       .addCase(getKeamanan.fulfilled, (state, action) => {
-        state.loading = false;
+        state.loadingKeamanan = false;
         state.keamanan = action.payload.data;
       })
       .addCase(getKeamanan.rejected, (state, action) => {
-        state.loading = false;
+        state.loadingKeamanan = false;
         state.error = action.payload;
       })
       .addCase(addKeamanan.fulfilled, (state, action) => {
@@ -171,7 +176,7 @@ const kriteriaSlice = createSlice({
       })
       .addCase(editKeamanan.fulfilled, (state, action) => {
         const index = state.keamanan.findIndex(
-          item => item.id === action.payload.data.id,
+          item => item.id_keamanan === action.payload.data.id_keamanan,
         );
         if (index !== -1) {
           state.keamanan[index] = action.payload.data;

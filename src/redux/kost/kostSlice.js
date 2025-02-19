@@ -77,7 +77,7 @@ const kostSlice = createSlice({
       .addCase(updateKost.fulfilled, (state, action) => {
         state.loading = false;
         const index = state.kosts.findIndex(
-          kost => kost.id === action.payload.id,
+          kost => kost.kost_id === action.payload.kost_id,
         );
         if (index !== -1) {
           state.kosts[index] = action.payload;
